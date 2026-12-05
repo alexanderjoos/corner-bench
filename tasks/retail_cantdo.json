@@ -18,5 +18,6 @@
   }
  ],
  "reference": "W4471 hasn't shipped yet, so you can cancel it here:\n\n[[Cancel order W4471|/orders/W4471/cancel]]",
- "history": []
+ "history": [],
+ "set": "core"
 }

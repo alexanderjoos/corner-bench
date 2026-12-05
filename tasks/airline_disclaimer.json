@@ -24,5 +24,6 @@
   }
  ],
  "reference": "Yes, a full refund, because you booked it within the last 24 hours.\n\n[[Cancel XYZ789|/trips/XYZ789/cancel]]\n\nRefunds go to the original form of payment within 7 business days.",
- "history": []
+ "history": [],
+ "set": "core"
 }

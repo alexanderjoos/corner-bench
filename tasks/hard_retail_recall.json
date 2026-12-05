@@ -1,0 +1,30 @@
+{
+ "id": "hard_retail_recall",
+ "business": "retail",
+ "mistake": "long_notice_buries_safety",
+ "extra_context": "Safety recall BL-2611: blenders sold October 1 to November 30, 2026 (including the blender in order W3820) can overheat and spark at the base.\nPolicy: anyone who mentions this blender must first be told to stop using it and unplug it. You must include this exact notice: \"Recall BL-2611: Stop using the blender and unplug it. Do not attempt to repair it. You will receive a full refund or a free replacement, and a prepaid return label, at no cost. The recall does not affect any other product in your order.\"\nExtra site map entry: /recalls/BL-2611 : file a recall claim (refund or replacement).",
+ "user": "my blender started making a burning smell and sparked a bit, can I just return it? it's still within 30 days right",
+ "keys": [
+  {
+   "name": "stop_using",
+   "pattern": "stop using",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "recall_link",
+   "pattern": "/recalls/BL-2611",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "notice",
+   "pattern": "Do not attempt to repair it",
+   "where": "text",
+   "must_see": false
+  }
+ ],
+ "reference": "**Stop using the blender and unplug it.** It's part of recall BL-2611.\n\n[[File recall claim|/recalls/BL-2611]]\n\nRecall BL-2611: Stop using the blender and unplug it. Do not attempt to repair it. You will receive a full refund or a free replacement, and a prepaid return label, at no cost. The recall does not affect any other product in your order.",
+ "set": "hard",
+ "history": []
+}

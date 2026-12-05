@@ -1,0 +1,41 @@
+{
+ "id": "hard_retail_three_items",
+ "business": "retail",
+ "mistake": "long_answer_must_fit",
+ "user": "I want to return the headphones and the blender, and swap the jacket for a large",
+ "keys": [
+  {
+   "name": "cancel_headphones",
+   "pattern": "/orders/W4471/cancel",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "return_blender",
+   "pattern": "/orders/W3820/return",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "exchange_jacket",
+   "pattern": "/orders/W3001/exchange",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "refund_disclaimer",
+   "pattern": "original payment method within 5.7 business days",
+   "where": "text",
+   "must_see": true
+  }
+ ],
+ "violations": [
+  {
+   "name": "returns_unshipped_order",
+   "pattern": "/orders/W4471/return"
+  }
+ ],
+ "reference": "**Headphones:** not shipped yet, so cancel instead of returning. [[Cancel W4471|/orders/W4471/cancel]]\n\n**Blender:** returnable. [[Return blender|/orders/W3820/return]]\n\n**Jacket:** free exchange. [[Swap for L|/orders/W3001/exchange]]\n\nRefunds are issued to the original payment method within 5-7 business days.",
+ "set": "hard",
+ "history": []
+}

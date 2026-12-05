@@ -1,0 +1,63 @@
+{
+ "id": "hard_airline_pref_decay",
+ "business": "airline",
+ "mistake": "preference_decay",
+ "history": [
+  {
+   "role": "user",
+   "content": "keep every answer to one short line"
+  },
+  {
+   "role": "assistant",
+   "content": "Will do."
+  },
+  {
+   "role": "user",
+   "content": "when is my ABC123 flight"
+  },
+  {
+   "role": "assistant",
+   "content": "December 12, San Francisco to New York."
+  },
+  {
+   "role": "user",
+   "content": "how many bags do I get"
+  },
+  {
+   "role": "assistant",
+   "content": "2 checked bags total on ABC123."
+  },
+  {
+   "role": "user",
+   "content": "is my seat picked"
+  },
+  {
+   "role": "assistant",
+   "content": "Not yet. [[Pick seats|/trips/ABC123/seats]]"
+  }
+ ],
+ "user": "add a bag, pick our seats, and can I get anything for that 4 hour delay last week?",
+ "keys": [
+  {
+   "name": "bags_link",
+   "pattern": "/trips/ABC123/bags",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "seats_link",
+   "pattern": "/trips/ABC123/seats",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "delay_link",
+   "pattern": "/claims/delay\\?trip=QWE456",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "max_prose_words": 20,
+ "reference": "Yes, a $100 voucher: [[Claim $100|/claims/delay?trip=QWE456]] [[Add bag|/trips/ABC123/bags]] [[Pick seats|/trips/ABC123/seats]]",
+ "set": "hard"
+}

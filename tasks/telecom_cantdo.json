@@ -18,5 +18,6 @@
   }
  ],
  "reference": "You can switch it on here ($10 per day used in Mexico and Canada):\n\n[[Turn on roaming|/lines/5550142/roaming]]",
- "history": []
+ "history": [],
+ "set": "core"
 }

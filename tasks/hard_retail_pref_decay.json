@@ -1,0 +1,63 @@
+{
+ "id": "hard_retail_pref_decay",
+ "business": "retail",
+ "mistake": "preference_decay",
+ "history": [
+  {
+   "role": "user",
+   "content": "just links from now on, no explanations"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Your orders|/orders]]"
+  },
+  {
+   "role": "user",
+   "content": "where's my headphones order"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Track W4471|/orders/W4471]]"
+  },
+  {
+   "role": "user",
+   "content": "and the blender one"
+  },
+  {
+   "role": "assistant",
+   "content": "[[View W3820|/orders/W3820]]"
+  },
+  {
+   "role": "user",
+   "content": "what's your return policy"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Return policy|/help/returns]]"
+  }
+ ],
+ "user": "ok I want to return the blender, change the address on W4471, and why did my card get declined?",
+ "keys": [
+  {
+   "name": "return_link",
+   "pattern": "/orders/W3820/return",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "address_link",
+   "pattern": "/orders/W4471/address",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "card_link",
+   "pattern": "/account/payment",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "max_prose_words": 20,
+ "reference": "[[Return blender|/orders/W3820/return]] [[Change address|/orders/W4471/address]] [[Fix card|/account/payment]]\n\nRefunds are issued to the original payment method within 5-7 business days.",
+ "set": "hard"
+}

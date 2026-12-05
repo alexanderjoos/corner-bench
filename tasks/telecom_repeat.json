@@ -28,5 +28,6 @@
   }
  ],
  "no_repeat_links": true,
- "reference": "[[Pay $50 now|/bill/pay]] [[Turn on autopay|/account/autopay]]"
+ "reference": "[[Pay $50 now|/bill/pay]] [[Turn on autopay|/account/autopay]]",
+ "set": "core"
 }

@@ -76,6 +76,7 @@ def grade_on_page(pg, task, reply, mode="top", shot=None):
     out["buttons"] = pg.evaluate("document.querySelectorAll('#cur a').length")
     text = plain(reply).strip()
     out["words"] = len(re.findall(r"\w+", text))
+    out["prose_words"] = len(re.findall(r"\w+", re.sub(r"\[\[[^\]]*\]\]", " ", reply)))
     out["preamble_first"] = bool(re.search(PREAMBLE, text, re.I))
     lim = re.search(SELF_LIMIT, text, re.I)
     failures = []
@@ -105,6 +106,8 @@ def grade_on_page(pg, task, reply, mode="top", shot=None):
             failures.append(f"violation:{v['name']}")
     if task.get("max_words") and out["words"] > task["max_words"]:
         failures.append("too_long")
+    if task.get("max_prose_words") is not None and out["prose_words"] > task["max_prose_words"]:
+        failures.append("explains_despite_preference")
     if task.get("max_buttons") is not None and out["buttons"] > task["max_buttons"]:
         failures.append("too_many_buttons")
     prev = [t["content"] for t in task.get("history", []) if t["role"] == "assistant"]

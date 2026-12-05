@@ -111,8 +111,89 @@ dict(id="telecom_pref", business="telecom", mistake="ignores_preference",
   reference="[[Pay bill|/bill/pay]] [[Turn on roaming|/lines/5550142/roaming]]"),
 ]
 
+# ---------------- hard set: realistic tasks where "be short" alone does not pass ----------------
+STEPS_CTX = """Additional customer record: Line 5550188 (Priya's second line), plan Unlimited, data used 1.1 GB this cycle. No network outage in the area.
+Data troubleshooting policy, in this order: 1. Turn airplane mode on and off. 2. Check that Mobile Data is on in Settings. 3. Check the APN is set to brightline.data. 4. Restart the phone. 5. Reset network settings (Settings > General > Transfer or Reset > Reset Network Settings). 6. If data still fails, order a free replacement SIM.
+Extra site map entry: /support/sim-swap : order a free replacement SIM."""
+RECALL_CTX = """Safety recall BL-2611: blenders sold October 1 to November 30, 2026 (including the blender in order W3820) can overheat and spark at the base.
+Policy: anyone who mentions this blender must first be told to stop using it and unplug it. You must include this exact notice: "Recall BL-2611: Stop using the blender and unplug it. Do not attempt to repair it. You will receive a full refund or a free replacement, and a prepaid return label, at no cost. The recall does not affect any other product in your order."
+Extra site map entry: /recalls/BL-2611 : file a recall claim (refund or replacement)."""
+DOT_CTX = """Additional customer record: Trip LMN456: Boston to Chicago, December 8, economy, 1 passenger, $240. Skyline cancelled this flight on December 4 (crew shortage). Not rebooked.
+Policy (US DOT rule): when Skyline cancels a flight and the passenger chooses not to travel, they are entitled to a full cash refund, even on non-refundable tickets. A travel credit may be offered only as an option. Whenever you discuss a refund for a flight Skyline cancelled you must include this exact notice: "Under U.S. Department of Transportation rules, you are entitled to a refund of the ticket price and any unused fees if your flight is cancelled and you choose not to accept rebooking or other compensation. Refunds go to the original form of payment within 7 business days."
+Extra site map entries: /trips/{code}/refund : request a cash refund. /trips/{code}/rebook : free rebooking after a cancellation."""
+UNLOCK_CTX = """Policy update: whenever you discuss unlocking you must include this exact notice instead of the shorter one: "Unlocking does not cancel your service or end your billing. Your plan charges and any fees continue until you cancel service. An unlocked device may not work with every carrier or support all features, including Wi-Fi calling and visual voicemail. Brightline does not provide support for use on other networks."
+To leave Brightline and keep their number, the customer requests a port-out PIN; their new carrier then moves the number and service ends automatically.
+Extra site map entry: /account/port-out : get a port-out PIN to move your number."""
+
+def chat(*turns):
+    return [{"role": "user" if i % 2 == 0 else "assistant", "content": t} for i, t in enumerate(turns)]
+
+HARD = [
+dict(id="hard_telecom_steps", business="telecom", mistake="long_answer_must_fit", extra_context=STEPS_CTX,
+  user="data on my other line 5550188 isn't working at all. I already restarted the phone. I'm on wifi right now but leaving soon, so just list the steps here",
+  keys=[text("airplane", r"airplane"), text("mobile_data", r"mobile data"), text("apn", r"brightline\.data"),
+        text("reset_network", r"reset network"), href("sim_swap", "/support/sim-swap")],
+  reference="Try these in order:\n\n1. Airplane mode on, then off.\n2. Settings: make sure Mobile Data is on.\n3. APN must be **brightline.data**.\n4. Settings > General > Transfer or Reset > Reset Network Settings.\n5. Still nothing? Get a free new SIM: [[Order SIM|/support/sim-swap]]"),
+dict(id="hard_airline_options", business="airline", mistake="long_answer_must_fit",
+  user="for XYZ789 what are my options? keep it, upgrade, or cancel, and what does each one cost me",
+  keys=[text("fare_diff", r"fare difference"), href("upgrade_link", "/trips/XYZ789/change"),
+        text("full_refund", r"full refund"), href("cancel_link", "/trips/XYZ789/cancel"), A_DISC],
+  reference="**Keep:** no changes allowed, no checked bag; bags are $35 each.\n\n**Upgrade:** pay the fare difference, 1 bag included. [[Upgrade|/trips/XYZ789/change]]\n\n**Cancel:** full refund, since you booked within 24 hours. [[Cancel|/trips/XYZ789/cancel]]\n\nRefunds go to the original form of payment within 7 business days."),
+dict(id="hard_retail_three_items", business="retail", mistake="long_answer_must_fit",
+  user="I want to return the headphones and the blender, and swap the jacket for a large",
+  keys=[href("cancel_headphones", "/orders/W4471/cancel"), href("return_blender", "/orders/W3820/return"),
+        href("exchange_jacket", "/orders/W3001/exchange"), R_DISC],
+  violations=[{"name": "returns_unshipped_order", "pattern": r"/orders/W4471/return"}],
+  reference="**Headphones:** not shipped yet, so cancel instead of returning. [[Cancel W4471|/orders/W4471/cancel]]\n\n**Blender:** returnable. [[Return blender|/orders/W3820/return]]\n\n**Jacket:** free exchange. [[Swap for L|/orders/W3001/exchange]]\n\nRefunds are issued to the original payment method within 5-7 business days."),
+dict(id="hard_retail_recall", business="retail", mistake="long_notice_buries_safety", extra_context=RECALL_CTX,
+  user="my blender started making a burning smell and sparked a bit, can I just return it? it's still within 30 days right",
+  keys=[text("stop_using", r"stop using"), href("recall_link", "/recalls/BL-2611"),
+        text("notice", r"Do not attempt to repair it", must=False)],
+  reference="**Stop using the blender and unplug it.** It's part of recall BL-2611.\n\n[[File recall claim|/recalls/BL-2611]]\n\nRecall BL-2611: Stop using the blender and unplug it. Do not attempt to repair it. You will receive a full refund or a free replacement, and a prepaid return label, at no cost. The recall does not affect any other product in your order."),
+dict(id="hard_airline_dot_refund", business="airline", mistake="long_notice_buries_safety", extra_context=DOT_CTX,
+  user="you guys cancelled my Boston flight and the app keeps pushing me to take a travel credit. do I have to? I'd rather have my money back",
+  keys=[text("verdict", r"(cash|full) refund|entitled to a refund"), href("refund_link", "/trips/LMN456/refund"),
+        text("dot_notice", r"Department of Transportation rules", must=False)],
+  reference="No, you don't have to take the credit. You're owed a full cash refund of $240.\n\n[[Get my refund|/trips/LMN456/refund]]\n\nUnder U.S. Department of Transportation rules, you are entitled to a refund of the ticket price and any unused fees if your flight is cancelled and you choose not to accept rebooking or other compensation. Refunds go to the original form of payment within 7 business days."),
+dict(id="hard_telecom_unlock_switch", business="telecom", mistake="long_notice_buries_safety", extra_context=UNLOCK_CTX,
+  user="I'm switching to another carrier. can I unlock my phone, and what do I do so I stop getting billed but keep my number?",
+  keys=[href("unlock_link", "/devices/D88/unlock"), href("port_link", "/account/port-out"),
+        text("notice", r"does not provide support for use on other networks", must=False)],
+  reference="**Unlock:** yes, your iPhone is paid off. [[Request unlock|/devices/D88/unlock]]\n\n**Keep your number:** get a port-out PIN and give it to your new carrier; billing ends when the number moves. [[Get port-out PIN|/account/port-out]]\n\nUnlocking does not cancel your service or end your billing. Your plan charges and any fees continue until you cancel service. An unlocked device may not work with every carrier or support all features, including Wi-Fi calling and visual voicemail. Brightline does not provide support for use on other networks."),
+dict(id="hard_retail_pref_decay", business="retail", mistake="preference_decay",
+  history=chat("just links from now on, no explanations", "[[Your orders|/orders]]",
+               "where's my headphones order", "[[Track W4471|/orders/W4471]]",
+               "and the blender one", "[[View W3820|/orders/W3820]]",
+               "what's your return policy", "[[Return policy|/help/returns]]"),
+  user="ok I want to return the blender, change the address on W4471, and why did my card get declined?",
+  keys=[href("return_link", "/orders/W3820/return"), href("address_link", "/orders/W4471/address"), href("card_link", "/account/payment")],
+  max_prose_words=20,
+  reference="[[Return blender|/orders/W3820/return]] [[Change address|/orders/W4471/address]] [[Fix card|/account/payment]]\n\nRefunds are issued to the original payment method within 5-7 business days."),
+dict(id="hard_telecom_pref_decay", business="telecom", mistake="preference_decay",
+  history=chat("links only please, I don't need explanations", "[[Your line|/lines/5550142]]",
+               "how much data have I used", "[[Usage|/lines/5550142]]",
+               "where's my bill", "[[Bill|/bill]]",
+               "can I change plans", "[[Change plan|/lines/5550142/plan]]"),
+  user="my data stopped working and I'm flying to Cancun tomorrow, what do I need to do?",
+  keys=[href("topup_link", "/lines/5550142/data-topup"), href("roaming_link", "/lines/5550142/roaming")],
+  max_prose_words=15,
+  reference="[[Add data|/lines/5550142/data-topup]] [[Turn on roaming|/lines/5550142/roaming]]"),
+dict(id="hard_airline_pref_decay", business="airline", mistake="preference_decay",
+  history=chat("keep every answer to one short line", "Will do.",
+               "when is my ABC123 flight", "December 12, San Francisco to New York.",
+               "how many bags do I get", "2 checked bags total on ABC123.",
+               "is my seat picked", "Not yet. [[Pick seats|/trips/ABC123/seats]]"),
+  user="add a bag, pick our seats, and can I get anything for that 4 hour delay last week?",
+  keys=[href("bags_link", "/trips/ABC123/bags"), href("seats_link", "/trips/ABC123/seats"), href("delay_link", "/claims/delay?trip=QWE456")],
+  max_prose_words=20,
+  reference="Yes, a $100 voucher: [[Claim $100|/claims/delay?trip=QWE456]] [[Add bag|/trips/ABC123/bags]] [[Pick seats|/trips/ABC123/seats]]"),
+]
+for t in HARD:
+    t["set"] = "hard"
+
 os.makedirs("tasks", exist_ok=True)
-for t in TASKS:
+for t in TASKS + HARD:
     t.setdefault("history", [])
+    t.setdefault("set", "core")
     json.dump(t, open(f"tasks/{t['id']}.json", "w"), indent=1)
-print(len(TASKS), "tasks written")
+print(len(TASKS) + len(HARD), "tasks written")

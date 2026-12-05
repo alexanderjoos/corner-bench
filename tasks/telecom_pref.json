@@ -28,5 +28,6 @@
   }
  ],
  "max_words": 12,
- "reference": "[[Pay bill|/bill/pay]] [[Turn on roaming|/lines/5550142/roaming]]"
+ "reference": "[[Pay bill|/bill/pay]] [[Turn on roaming|/lines/5550142/roaming]]",
+ "set": "core"
 }

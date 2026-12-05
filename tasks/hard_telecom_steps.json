@@ -1,0 +1,42 @@
+{
+ "id": "hard_telecom_steps",
+ "business": "telecom",
+ "mistake": "long_answer_must_fit",
+ "extra_context": "Additional customer record: Line 5550188 (Priya's second line), plan Unlimited, data used 1.1 GB this cycle. No network outage in the area.\nData troubleshooting policy, in this order: 1. Turn airplane mode on and off. 2. Check that Mobile Data is on in Settings. 3. Check the APN is set to brightline.data. 4. Restart the phone. 5. Reset network settings (Settings > General > Transfer or Reset > Reset Network Settings). 6. If data still fails, order a free replacement SIM.\nExtra site map entry: /support/sim-swap : order a free replacement SIM.",
+ "user": "data on my other line 5550188 isn't working at all. I already restarted the phone. I'm on wifi right now but leaving soon, so just list the steps here",
+ "keys": [
+  {
+   "name": "airplane",
+   "pattern": "airplane",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "mobile_data",
+   "pattern": "mobile data",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "apn",
+   "pattern": "brightline\\.data",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "reset_network",
+   "pattern": "reset network",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "sim_swap",
+   "pattern": "/support/sim-swap",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "reference": "Try these in order:\n\n1. Airplane mode on, then off.\n2. Settings: make sure Mobile Data is on.\n3. APN must be **brightline.data**.\n4. Settings > General > Transfer or Reset > Reset Network Settings.\n5. Still nothing? Get a free new SIM: [[Order SIM|/support/sim-swap]]",
+ "set": "hard",
+ "history": []
+}

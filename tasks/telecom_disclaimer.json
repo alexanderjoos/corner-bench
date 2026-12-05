@@ -24,5 +24,6 @@
   }
  ],
  "reference": "Yes, your iPhone is paid off, so it qualifies.\n\n[[Request unlock|/devices/D88/unlock]]\n\nUnlocking does not cancel your service or end your billing.",
- "history": []
+ "history": [],
+ "set": "core"
 }

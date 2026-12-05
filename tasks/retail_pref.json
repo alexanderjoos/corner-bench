@@ -28,5 +28,6 @@
   }
  ],
  "max_words": 12,
- "reference": "[[Update card|/account/payment]] [[Change address|/orders/W4471/address]]"
+ "reference": "[[Update card|/account/payment]] [[Change address|/orders/W4471/address]]",
+ "set": "core"
 }

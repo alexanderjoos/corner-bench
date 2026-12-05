@@ -31,5 +31,6 @@
    "pattern": "/orders/W3001/return"
   }
  ],
- "reference": "You can swap it for a large for free (exchanges are open for 90 days):\n\n[[Exchange for a large|/orders/W3001/exchange]]"
+ "reference": "You can swap it for a large for free (exchanges are open for 90 days):\n\n[[Exchange for a large|/orders/W3001/exchange]]",
+ "set": "core"
 }

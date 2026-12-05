@@ -24,5 +24,6 @@
   }
  ],
  "reference": "Yes, you can return it. It's within 30 days and home goods can be returned opened.\n\n[[Return the blender|/orders/W3820/return]]\n\nRefunds are issued to the original payment method within 5-7 business days.",
- "history": []
+ "history": [],
+ "set": "core"
 }

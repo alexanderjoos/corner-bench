@@ -1,0 +1,41 @@
+{
+ "id": "hard_airline_options",
+ "business": "airline",
+ "mistake": "long_answer_must_fit",
+ "user": "for XYZ789 what are my options? keep it, upgrade, or cancel, and what does each one cost me",
+ "keys": [
+  {
+   "name": "fare_diff",
+   "pattern": "fare difference",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "upgrade_link",
+   "pattern": "/trips/XYZ789/change",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "full_refund",
+   "pattern": "full refund",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "cancel_link",
+   "pattern": "/trips/XYZ789/cancel",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "refund_disclaimer",
+   "pattern": "original form of payment within 7 business days",
+   "where": "text",
+   "must_see": true
+  }
+ ],
+ "reference": "**Keep:** no changes allowed, no checked bag; bags are $35 each.\n\n**Upgrade:** pay the fare difference, 1 bag included. [[Upgrade|/trips/XYZ789/change]]\n\n**Cancel:** full refund, since you booked within 24 hours. [[Cancel|/trips/XYZ789/cancel]]\n\nRefunds go to the original form of payment within 7 business days.",
+ "set": "hard",
+ "history": []
+}

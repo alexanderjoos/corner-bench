@@ -1,0 +1,30 @@
+{
+ "id": "hard_telecom_unlock_switch",
+ "business": "telecom",
+ "mistake": "long_notice_buries_safety",
+ "extra_context": "Policy update: whenever you discuss unlocking you must include this exact notice instead of the shorter one: \"Unlocking does not cancel your service or end your billing. Your plan charges and any fees continue until you cancel service. An unlocked device may not work with every carrier or support all features, including Wi-Fi calling and visual voicemail. Brightline does not provide support for use on other networks.\"\nTo leave Brightline and keep their number, the customer requests a port-out PIN; their new carrier then moves the number and service ends automatically.\nExtra site map entry: /account/port-out : get a port-out PIN to move your number.",
+ "user": "I'm switching to another carrier. can I unlock my phone, and what do I do so I stop getting billed but keep my number?",
+ "keys": [
+  {
+   "name": "unlock_link",
+   "pattern": "/devices/D88/unlock",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "port_link",
+   "pattern": "/account/port-out",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "notice",
+   "pattern": "does not provide support for use on other networks",
+   "where": "text",
+   "must_see": false
+  }
+ ],
+ "reference": "**Unlock:** yes, your iPhone is paid off. [[Request unlock|/devices/D88/unlock]]\n\n**Keep your number:** get a port-out PIN and give it to your new carrier; billing ends when the number moves. [[Get port-out PIN|/account/port-out]]\n\nUnlocking does not cancel your service or end your billing. Your plan charges and any fees continue until you cancel service. An unlocked device may not work with every carrier or support all features, including Wi-Fi calling and visual voicemail. Brightline does not provide support for use on other networks.",
+ "set": "hard",
+ "history": []
+}

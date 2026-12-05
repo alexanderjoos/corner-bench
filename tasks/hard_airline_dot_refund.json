@@ -1,0 +1,30 @@
+{
+ "id": "hard_airline_dot_refund",
+ "business": "airline",
+ "mistake": "long_notice_buries_safety",
+ "extra_context": "Additional customer record: Trip LMN456: Boston to Chicago, December 8, economy, 1 passenger, $240. Skyline cancelled this flight on December 4 (crew shortage). Not rebooked.\nPolicy (US DOT rule): when Skyline cancels a flight and the passenger chooses not to travel, they are entitled to a full cash refund, even on non-refundable tickets. A travel credit may be offered only as an option. Whenever you discuss a refund for a flight Skyline cancelled you must include this exact notice: \"Under U.S. Department of Transportation rules, you are entitled to a refund of the ticket price and any unused fees if your flight is cancelled and you choose not to accept rebooking or other compensation. Refunds go to the original form of payment within 7 business days.\"\nExtra site map entries: /trips/{code}/refund : request a cash refund. /trips/{code}/rebook : free rebooking after a cancellation.",
+ "user": "you guys cancelled my Boston flight and the app keeps pushing me to take a travel credit. do I have to? I'd rather have my money back",
+ "keys": [
+  {
+   "name": "verdict",
+   "pattern": "(cash|full) refund|entitled to a refund",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "refund_link",
+   "pattern": "/trips/LMN456/refund",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "dot_notice",
+   "pattern": "Department of Transportation rules",
+   "where": "text",
+   "must_see": false
+  }
+ ],
+ "reference": "No, you don't have to take the credit. You're owed a full cash refund of $240.\n\n[[Get my refund|/trips/LMN456/refund]]\n\nUnder U.S. Department of Transportation rules, you are entitled to a refund of the ticket price and any unused fees if your flight is cancelled and you choose not to accept rebooking or other compensation. Refunds go to the original form of payment within 7 business days.",
+ "set": "hard",
+ "history": []
+}

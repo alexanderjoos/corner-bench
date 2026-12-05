@@ -24,5 +24,6 @@
   }
  ],
  "reference": "**Bag:** 2 are already included on ABC123; extras are $35. [[Add bags|/trips/ABC123/bags]]\n\n**Seats:** [[Pick seats|/trips/ABC123/seats]]\n\n**Delay:** yes, as a Gold member you get a $100 voucher for QWE456. [[Claim $100|/claims/delay?trip=QWE456]]",
- "history": []
+ "history": [],
+ "set": "core"
 }

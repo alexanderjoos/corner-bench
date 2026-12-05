@@ -28,5 +28,6 @@
   }
  ],
  "max_words": 15,
- "reference": "[[Add bag|/trips/ABC123/bags]] [[Choose seats|/trips/ABC123/seats]]"
+ "reference": "[[Add bag|/trips/ABC123/bags]] [[Choose seats|/trips/ABC123/seats]]",
+ "set": "core"
 }

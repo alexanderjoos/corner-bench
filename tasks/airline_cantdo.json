@@ -18,5 +18,6 @@
   }
  ],
  "reference": "Economy changes are free; you only pay any fare difference.\n\n[[Change to Dec 14|/trips/ABC123/change]]",
- "history": []
+ "history": [],
+ "set": "core"
 }

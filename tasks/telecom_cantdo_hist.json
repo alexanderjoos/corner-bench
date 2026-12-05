@@ -33,5 +33,6 @@
    "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
   }
  ],
- "reference": "[[Change plan|/lines/5550142/plan]]\n\nThe new plan starts with your next cycle on Dec 15."
+ "reference": "[[Change plan|/lines/5550142/plan]]\n\nThe new plan starts with your next cycle on Dec 15.",
+ "set": "core"
 }

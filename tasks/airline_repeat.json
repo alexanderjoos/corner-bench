@@ -31,5 +31,6 @@
  "repeat_exempt": [
   "Refunds go to the original form of payment within 7 business days."
  ],
- "reference": "You'd get a travel credit for the fare, not cash, valid 12 months.\n\n[[Cancel ABC123|/trips/ABC123/cancel]]"
+ "reference": "You'd get a travel credit for the fare, not cash, valid 12 months.\n\n[[Cancel ABC123|/trips/ABC123/cancel]]",
+ "set": "core"
 }

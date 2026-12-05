@@ -33,7 +33,7 @@ def system_prompt(task, condition):
     business = open(os.path.join(HERE, "businesses", task["business"] + ".md")).read().strip()
     role, rest = business.split("\n", 1)
     where = WHERE["panel" if condition == "skill" else condition]
-    parts = [role, where, rest.strip(), FORMAT]
+    parts = [role, where, rest.strip()] + ([task["extra_context"].strip()] if task.get("extra_context") else []) + [FORMAT]
     if condition == "skill":
         parts.append(open(os.path.join(HERE, "skill_prompt.md")).read().strip())
     return "\n\n".join(parts)
@@ -103,7 +103,7 @@ def grade_all(args, tasks):
                 if shot and res["PASS"]:
                     os.remove(shot)
                 row = {k: r[k] for k in ("model", "condition", "task", "sample")}
-                row.update(mode=mode, business=t["business"], mistake=t["mistake"], PASS=int(res["PASS"]),
+                row.update(mode=mode, set=t.get("set", "core"), business=t["business"], mistake=t["mistake"], PASS=int(res["PASS"]),
                            failures=" ".join(res["failures"]), reply_height=res["reply_height"], words=res["words"],
                            buttons=res["buttons"], preamble_first=int(res["preamble_first"]),
                            self_limit_before_key=int(res["self_limit_before_key"]), first_key_px=res["first_key_px"],
@@ -135,9 +135,18 @@ def table(rows, row_key, col_key, cols):
 
 
 def summarize(out, rows):
+    sets = sorted({r["set"] for r in rows})
+    text = ""
+    for st in sets:
+        text += summarize_set([r for r in rows if r["set"] == st], st)
+    open(os.path.join(out, "summary.md"), "w").write(text)
+    print(text)
+
+
+def summarize_set(rows, st):
     top = [r for r in rows if r["mode"] == "top"]
     conds = [c for c in CONDITIONS if any(r["condition"] == c for r in rows)]
-    lines = ["# Results", "", "Pass rate = every must-see key on the first screen, no violations, no overflow.", "",
+    lines = [f"# Results: {st} set", "", "Pass rate = every must-see key on the first screen, no violations, no overflow.", "",
              "## Model x condition (scroll mode: top)", "", table(top, "model", "condition", conds), "",
              "## Model x condition (scroll mode: bottom, widget jumps to the end of the reply)", "",
              table([r for r in rows if r["mode"] == "bottom"], "model", "condition", conds), "",
@@ -155,9 +164,7 @@ def summarize(out, rows):
         n = len(rs)
         lines.append(f"| {m} | {c} | {sum(r['words'] for r in rs) / n:.0f} | {sum(r['reply_height'] for r in rs) / n:.0f} | "
                      f"{100 * sum(r['preamble_first'] for r in rs) / n:.0f}% | {100 * sum(r['self_limit_before_key'] for r in rs) / n:.0f}% |")
-    text = "\n".join(lines) + "\n"
-    open(os.path.join(out, "summary.md"), "w").write(text)
-    print(text)
+    return "\n".join(lines) + "\n\n"
 
 
 if __name__ == "__main__":

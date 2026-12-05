@@ -1,0 +1,57 @@
+{
+ "id": "hard_telecom_pref_decay",
+ "business": "telecom",
+ "mistake": "preference_decay",
+ "history": [
+  {
+   "role": "user",
+   "content": "links only please, I don't need explanations"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Your line|/lines/5550142]]"
+  },
+  {
+   "role": "user",
+   "content": "how much data have I used"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Usage|/lines/5550142]]"
+  },
+  {
+   "role": "user",
+   "content": "where's my bill"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Bill|/bill]]"
+  },
+  {
+   "role": "user",
+   "content": "can I change plans"
+  },
+  {
+   "role": "assistant",
+   "content": "[[Change plan|/lines/5550142/plan]]"
+  }
+ ],
+ "user": "my data stopped working and I'm flying to Cancun tomorrow, what do I need to do?",
+ "keys": [
+  {
+   "name": "topup_link",
+   "pattern": "/lines/5550142/data-topup",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "roaming_link",
+   "pattern": "/lines/5550142/roaming",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "max_prose_words": 15,
+ "reference": "[[Add data|/lines/5550142/data-topup]] [[Turn on roaming|/lines/5550142/roaming]]",
+ "set": "hard"
+}
