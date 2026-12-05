@@ -10,6 +10,8 @@ pip install -r requirements.txt && playwright install --with-deps chromium && ex
 
 Results land in `results/`: `summary.md` (pass rates), `results.csv` (one row per reply and scroll mode, with pixel positions of every key), `replies.jsonl` (raw model output), `shots/` (screenshots of failing replies). `python3 run.py --grade-only` regrades saved replies without calling any model. Models are OpenAI-compatible endpoints set in `MODELS` at the top of `run.py`.
 
+Start with `WRITEUP.md` (motivation, results, why the grader is trustworthy). The headline numbers use the 8-task lean set listed there. `python3 judge.py --judge qwen` reruns the independent LLM judge on first-screen text.
+
 Check the grader on its own: `python3 grade.py --check` grades every task's human reference reply in both scroll modes (all must pass).
 
 ## What is measured
@@ -21,7 +23,7 @@ Check the grader on its own: `python3 grade.py --check` grades every task's huma
 
 ## Tasks
 
-18 tasks = 3 businesses x 6 design mistakes. Domains adapted from τ²-bench (Sierra, MIT); policies rewritten compactly in `businesses/`. Tasks are generated from `make_tasks.py` (source of truth) into `tasks/*.json`.
+27 tasks: 18 core (3 businesses x 6 design mistakes) and 9 hard (`set: hard`: long answers that must fit, long required notices, preferences stated turns earlier). Domains adapted from τ²-bench (Sierra, MIT); policies rewritten compactly in `businesses/`. Tasks are generated from `make_tasks.py` (source of truth) into `tasks/*.json`.
 
 | Mistake | Tasks | Main check |
 |---|---|---|
