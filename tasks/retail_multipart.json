@@ -25,5 +25,10 @@
  ],
  "reference": "**Card declined:** usually an expired card or a billing address mismatch. [[Update payment|/account/payment]]\n\n**Address:** W4471 hasn't shipped, so you can still change it. [[Change address|/orders/W4471/address]]\n\n**$4.99:** small-order fee, because the cart is under $35.",
  "history": [],
- "set": "core"
+ "set": "core",
+ "needs": [
+  "how to fix the declined card",
+  "how to change the address on W4471",
+  "why there is a $4.99 fee"
+ ]
 }

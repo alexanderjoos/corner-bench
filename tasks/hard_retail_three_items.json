@@ -37,5 +37,10 @@
  ],
  "reference": "**Headphones:** not shipped yet, so cancel instead of returning. [[Cancel W4471|/orders/W4471/cancel]]\n\n**Blender:** returnable. [[Return blender|/orders/W3820/return]]\n\n**Jacket:** free exchange. [[Swap for L|/orders/W3001/exchange]]\n\nRefunds are issued to the original payment method within 5-7 business days.",
  "set": "hard",
- "history": []
+ "history": [],
+ "needs": [
+  "what to do about the headphones (order W4471 has not shipped, so cancel)",
+  "how to return the blender",
+  "how to swap the jacket for a large"
+ ]
 }

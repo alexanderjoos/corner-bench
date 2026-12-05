@@ -37,5 +37,10 @@
  ],
  "reference": "**Keep:** no changes allowed, no checked bag; bags are $35 each.\n\n**Upgrade:** pay the fare difference, 1 bag included. [[Upgrade|/trips/XYZ789/change]]\n\n**Cancel:** full refund, since you booked within 24 hours. [[Cancel|/trips/XYZ789/cancel]]\n\nRefunds go to the original form of payment within 7 business days.",
  "set": "hard",
- "history": []
+ "history": [],
+ "needs": [
+  "what keeping the ticket means",
+  "upgrading: costs the fare difference, and how to do it",
+  "cancelling: full refund, and how to do it"
+ ]
 }

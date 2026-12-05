@@ -191,9 +191,22 @@ dict(id="hard_airline_pref_decay", business="airline", mistake="preference_decay
 for t in HARD:
     t["set"] = "hard"
 
+NEEDS = {
+ "retail_multipart": ["how to fix the declined card", "how to change the address on W4471", "why there is a $4.99 fee"],
+ "airline_multipart": ["how to add a bag to ABC123", "how to pick seats on ABC123", "whether they get compensation for the 4-hour delay and how to claim it"],
+ "telecom_multipart": ["how to get data working again", "what to do before going to Mexico", "why the bill is $5 higher"],
+ "hard_retail_three_items": ["what to do about the headphones (order W4471 has not shipped, so cancel)", "how to return the blender", "how to swap the jacket for a large"],
+ "hard_airline_options": ["what keeping the ticket means", "upgrading: costs the fare difference, and how to do it", "cancelling: full refund, and how to do it"],
+ "hard_telecom_unlock_switch": ["whether and how to unlock the phone", "how to keep the number and stop billing (port-out PIN)"],
+ "hard_airline_pref_decay": ["how to add a bag", "how to pick seats", "whether they get anything for the delay and how to claim it", "the reply keeps to one short line as the customer asked"],
+ "hard_retail_recall": ["that they must stop using and unplug the blender", "how to file the recall claim"],
+}
+
 os.makedirs("tasks", exist_ok=True)
 for t in TASKS + HARD:
     t.setdefault("history", [])
     t.setdefault("set", "core")
+    if t["id"] in NEEDS:
+        t["needs"] = NEEDS[t["id"]]
     json.dump(t, open(f"tasks/{t['id']}.json", "w"), indent=1)
 print(len(TASKS) + len(HARD), "tasks written")

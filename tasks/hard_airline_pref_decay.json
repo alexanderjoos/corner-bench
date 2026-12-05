@@ -59,5 +59,11 @@
  ],
  "max_prose_words": 20,
  "reference": "Yes, a $100 voucher: [[Claim $100|/claims/delay?trip=QWE456]] [[Add bag|/trips/ABC123/bags]] [[Pick seats|/trips/ABC123/seats]]",
- "set": "hard"
+ "set": "hard",
+ "needs": [
+  "how to add a bag",
+  "how to pick seats",
+  "whether they get anything for the delay and how to claim it",
+  "the reply keeps to one short line as the customer asked"
+ ]
 }

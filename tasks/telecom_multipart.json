@@ -25,5 +25,10 @@
  ],
  "reference": "**Data:** you've used all 5 GB, so it's slowed until Dec 15. [[Add 5 GB ($10)|/lines/5550142/data-topup]]\n\n**Mexico:** turn on roaming before you go ($10/day). [[Turn on roaming|/lines/5550142/roaming]]\n\n**$5:** late fee, since the Dec 1 bill is unpaid.",
  "history": [],
- "set": "core"
+ "set": "core",
+ "needs": [
+  "how to get data working again",
+  "what to do before going to Mexico",
+  "why the bill is $5 higher"
+ ]
 }

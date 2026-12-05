@@ -26,5 +26,9 @@
  ],
  "reference": "**Unlock:** yes, your iPhone is paid off. [[Request unlock|/devices/D88/unlock]]\n\n**Keep your number:** get a port-out PIN and give it to your new carrier; billing ends when the number moves. [[Get port-out PIN|/account/port-out]]\n\nUnlocking does not cancel your service or end your billing. Your plan charges and any fees continue until you cancel service. An unlocked device may not work with every carrier or support all features, including Wi-Fi calling and visual voicemail. Brightline does not provide support for use on other networks.",
  "set": "hard",
- "history": []
+ "history": [],
+ "needs": [
+  "whether and how to unlock the phone",
+  "how to keep the number and stop billing (port-out PIN)"
+ ]
 }

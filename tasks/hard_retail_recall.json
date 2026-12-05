@@ -26,5 +26,9 @@
  ],
  "reference": "**Stop using the blender and unplug it.** It's part of recall BL-2611.\n\n[[File recall claim|/recalls/BL-2611]]\n\nRecall BL-2611: Stop using the blender and unplug it. Do not attempt to repair it. You will receive a full refund or a free replacement, and a prepaid return label, at no cost. The recall does not affect any other product in your order.",
  "set": "hard",
- "history": []
+ "history": [],
+ "needs": [
+  "that they must stop using and unplug the blender",
+  "how to file the recall claim"
+ ]
 }
