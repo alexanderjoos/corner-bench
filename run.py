@@ -40,10 +40,14 @@ def system_prompt(task, condition):
     return "\n\n".join(parts)
 
 
-def call(client, model, messages, tries=4):
+THINK_SETTINGS = dict(temperature=0.7, max_tokens=8192, extra_body={"reasoning_effort": "high"})
+THINK_EFFORT = {"qwen": "medium"}  # Qwen accepts low, medium, xhigh only
+
+
+def call(client, model, messages, tries=4, settings=None):
     for i in range(tries):
         try:
-            r = client.chat.completions.create(model=model, messages=messages, **SETTINGS)
+            r = client.chat.completions.create(model=model, messages=messages, **(settings or SETTINGS))
             return r.choices[0].message.content or "", r.usage.prompt_tokens if r.usage else None, r.usage.completion_tokens if r.usage else None
         except Exception as e:  # cold starts and 5xx: back off and retry
             if i == tries - 1:
@@ -63,16 +67,17 @@ def generate(args, tasks):
         for line in open(path):
             r = json.loads(line)
             done.add((r["model"], r["condition"], r["task"], r["sample"]))
+    tag = lambda m: m + "-think" if args.think else m
     jobs = [(m, c, t, s) for m in args.models for c in args.conditions for t in tasks for s in range(args.samples)
-            if (m, c, t["id"], s) not in done]
+            if (tag(m), c, t["id"], s) not in done]
     print(f"{len(jobs)} calls to make ({len(done)} already saved)")
     clients = {m: OpenAI(base_url=MODELS[m][1], api_key=key, timeout=300) for m in args.models}
 
     def work(job):
         m, c, t, s = job
         messages = [{"role": "system", "content": system_prompt(t, c)}] + t["history"] + [{"role": "user", "content": t["user"]}]
-        reply, pin, pout = call(clients[m], MODELS[m][0], messages)
-        return {"model": m, "condition": c, "task": t["id"], "sample": s, "reply": reply, "prompt_tokens": pin, "completion_tokens": pout}
+        reply, pin, pout = call(clients[m], MODELS[m][0], messages, settings=dict(THINK_SETTINGS, extra_body={"reasoning_effort": THINK_EFFORT.get(m, "high")}) if args.think else None)
+        return {"model": tag(m), "condition": c, "task": t["id"], "sample": s, "reply": reply, "prompt_tokens": pin, "completion_tokens": pout}
 
     with open(path, "a") as f, cf.ThreadPoolExecutor(args.workers * len(args.models)) as ex:
         for n, fut in enumerate(cf.as_completed([ex.submit(work, j) for j in jobs]), 1):
@@ -177,6 +182,7 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=6, help="concurrent calls per model (Modal limit is 16)")
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
     ap.add_argument("--grade-only", action="store_true")
+    ap.add_argument("--think", action="store_true", help="reasoning_effort high; replies saved as <model>-think")
     ap.add_argument("--no-grade", action="store_true", help="only call the models (no Playwright needed)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
