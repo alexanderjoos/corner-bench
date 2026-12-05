@@ -16,7 +16,7 @@ td:first-child,th:first-child{text-align:left}.bad{color:#ff6b6b}.good{color:#7e
 
 SLIDES = [
  (5, """<h1>Corner Bench</h1><p>Does a support chatbot put the answer where the customer can actually <span class=k>see</span> it?</p>
- <p class=s>A code-graded eval of 4 models in a real-size chat widget · team96 · Cornell Frontier AI Evals Hackathon</p>"""),
+ <p class=s>A code-graded eval of 4 models in a real-size chat widget · Team 93 · Cornell Frontier AI Evals Hackathon</p>"""),
  (9, f"""<h2>The answer exists. The customer never sees it.</h2><div style="display:flex;gap:20px">
  <img style="width:550px;height:auto" src="{img('shots/ikea_4_multipart_reply_autoscrolled_to_end.jpg')}"><img style="width:550px;height:auto" src="{img('shots/lowes_mylow_2_multipart_670px_headed.jpg')}"></div>
  <div><p>Live bots we tested: IKEA and Lowe's jump to the <span class=k>end</span> of a long reply.</p><p>Multi-part questions: answers below the fold in 3 of 4 bots.</p></div>"""),
