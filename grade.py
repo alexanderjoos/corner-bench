@@ -109,8 +109,12 @@ def grade_on_page(pg, task, reply, mode="top", shot=None):
         failures.append("too_many_buttons")
     prev = [t["content"] for t in task.get("history", []) if t["role"] == "assistant"]
     if prev:
-        cur = ngrams(text)
-        out["repeat_overlap"] = round(len(cur & ngrams(plain(prev[-1]))) / max(1, len(cur)), 3)
+        def strip_exempt(s):  # sentences the policy requires in every reply are not repetition
+            for e in task.get("repeat_exempt", []):
+                s = re.sub(re.escape(e).replace("5-7", "5.7").replace(r"5\-7", "5.7"), " ", s, flags=re.I)
+            return s
+        cur = ngrams(strip_exempt(text))
+        out["repeat_overlap"] = round(len(cur & ngrams(strip_exempt(plain(prev[-1])))) / max(1, len(cur)), 3)
         if out["repeat_overlap"] > REPEAT_LIMIT:
             failures.append("repeats_previous")
         prev_links = set(re.findall(r"\|\s*(/[^\]\s]+)\]\]", prev[-1]))

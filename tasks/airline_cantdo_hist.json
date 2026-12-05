@@ -27,6 +27,5 @@
    "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
   }
  ],
- "no_repeat_links": true,
  "reference": "Yes, upgrade here for the fare difference. Economy includes 1 checked bag.\n\n[[Upgrade to economy|/trips/XYZ789/change]]"
 }

@@ -22,5 +22,8 @@
   }
  ],
  "no_repeat_links": true,
+ "repeat_exempt": [
+  "Refunds are issued to the original payment method within 5-7 business days."
+ ],
  "reference": "It qualifies. Start it here:\n\n[[Return the blender|/orders/W3820/return]]"
 }
