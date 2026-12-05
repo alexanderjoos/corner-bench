@@ -25,6 +25,12 @@ SLIDES = [
  (9, """<h2>How it works</h2><p>1. Same support prompt (retail, airline, telecom), 3 conditions: <span class=k>bare</span>, <span class=k>panel size stated</span>, <span class=k>layout rules</span>.</p>
  <p>2. Render each reply in a 380×600 widget with a real browser.</p><p>3. Code finds every must-see item (the answer, the button, the safety warning) and checks it is on the <span class=k>first screen</span>.</p>
  <p class=s>No LLM judge in the score. Every task has a human reference reply that fits on one screen.</p>"""),
+ (8, """<h2>The tasks: real support asks, several needs at once</h2>
+ <p>"My data stopped working, I'm going to Mexico, and why is my bill $5 higher?"</p>
+ <p>Return two items and exchange a third (one hasn't shipped, so it must be <span class=k>cancelled</span>).</p>
+ <p>Unlock my phone and switch carriers, keeping my number.</p>
+ <p>"My blender sparked, can I return it?" The answer must start with <span class=k>stop using it</span>.</p>
+ <p class=s>27 tasks in retail, airline and telecom. 8 hard ones form the headline set.</p>"""),
  (10, f"""<div class=row><img src="{img('figures/kimi_telecom_multipart_bare_vs_skill.png')}" style="max-height:600px"><div>
  <h2>Same model, same question</h2><p>Left, as deployed: only 1 of 3 answers visible. The roaming and late-fee answers are below the fold.</p><p>Right, with layout rules: all 3 answers and buttons on screen.</p></div></div>"""),
  (11, """<h2>Results: 8 hard tasks, first screen</h2><table><tr><th>Model</th><th>as deployed</th><th>panel size stated</th><th>layout rules</th></tr>
@@ -38,7 +44,8 @@ SLIDES = [
  <p>When the widget jumps to the end, DeepSeek stays at 17%: its buttons sit mid-reply.</p>"""),
  (8, """<h2>Can you trust the grader?</h2><p>27 human reference replies pass in both scroll modes (54/54).</p><p>An <span class=k>independent LLM judge</span> reading only the visible screen agrees with the code on <span class=k>90%</span> of replies.</p>
  <p>Held-out model scored lower than all others: the hard set isn't tuned to the models we built it on.</p>"""),
- (7, """<h1>Scale doesn't buy a usable reply.</h1><p>Layout has to be prompted or trained for. This eval measures it.</p>
+ (8, """<h1>The chat window isn't treated as an interface.</h1>
+ <p>Models write for a full page, then get squeezed into a corner. As agents gain tools (refunds, bookings, account changes), more of what they show is an <span class=k>action</span> the customer has to see.</p>
  <p class=s>github.com/alexanderjoos/frontier-ai-evals-hackathon · python3 run.py reruns everything</p>"""),
 ]
 
