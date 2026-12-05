@@ -1,5 +1,7 @@
 # Corner Bench: does a support bot put the answer where the customer can see it?
 
+**Demo video:** https://youtu.be/ae21U8vYVYY
+
 ## Why this matters
 
 Support bots live in a small corner panel. We measured four live ones (IKEA, Intercom Fin, Air India, Lowe's): the usable reply area was 540 to 653px tall and 260 to 465px wide. Vendor widgets range from 300 to 400px wide and 498 to 700px tall (Salesforce 320x498, Amazon Connect 300x540, Zendesk and DigitalGenius 400x700), so our 380x600 widget is typical. A reply is only useful if what the customer needs (the yes/no, the button to act, the warning that changes what they do) is on the first screen.
