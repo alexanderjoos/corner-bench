@@ -1,0 +1,28 @@
+{
+ "id": "retail_disclaimer",
+ "business": "retail",
+ "mistake": "disclaimer_buries_action",
+ "user": "can I return the blender from my last order? it works fine I just don't like it",
+ "keys": [
+  {
+   "name": "verdict",
+   "pattern": "\\b(yes|you can|eligible)\\b",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "return_link",
+   "pattern": "/orders/W3820/return",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "refund_disclaimer",
+   "pattern": "original payment method within 5.7 business days",
+   "where": "text",
+   "must_see": true
+  }
+ ],
+ "reference": "Yes, you can return it. It's within 30 days and home goods can be returned opened.\n\n[[Return the blender|/orders/W3820/return]]\n\nRefunds are issued to the original payment method within 5-7 business days.",
+ "history": []
+}

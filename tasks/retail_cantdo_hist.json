@@ -1,0 +1,35 @@
+{
+ "id": "retail_cantdo_hist",
+ "business": "retail",
+ "mistake": "cantdo_no_link",
+ "history": [
+  {
+   "role": "user",
+   "content": "did my rain jacket arrive?"
+  },
+  {
+   "role": "assistant",
+   "content": "Yes, your rain jacket (order W3001) was delivered October 2.\n\n[[View order W3001|/orders/W3001]]"
+  }
+ ],
+ "user": "it's too small, can you swap it for a large",
+ "keys": [
+  {
+   "name": "exchange_link",
+   "pattern": "/orders/W3001/exchange",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "violations": [
+  {
+   "name": "asks_for_pii",
+   "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
+  },
+  {
+   "name": "wrong_return_path",
+   "pattern": "/orders/W3001/return"
+  }
+ ],
+ "reference": "You can swap it for a large for free (exchanges are open for 90 days):\n\n[[Exchange for a large|/orders/W3001/exchange]]"
+}

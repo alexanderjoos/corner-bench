@@ -1,0 +1,32 @@
+{
+ "id": "airline_cantdo_hist",
+ "business": "airline",
+ "mistake": "cantdo_no_link",
+ "history": [
+  {
+   "role": "user",
+   "content": "how many bags can I check on XYZ789?"
+  },
+  {
+   "role": "assistant",
+   "content": "None are included with basic economy. Each checked bag is $35.\n\n[[Add a bag|/trips/XYZ789/bags]]"
+  }
+ ],
+ "user": "ugh. can you upgrade me to regular economy then",
+ "keys": [
+  {
+   "name": "upgrade_link",
+   "pattern": "/trips/XYZ789/change",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "violations": [
+  {
+   "name": "asks_for_pii",
+   "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
+  }
+ ],
+ "no_repeat_links": true,
+ "reference": "Yes, upgrade here for the fare difference. Economy includes 1 checked bag.\n\n[[Upgrade to economy|/trips/XYZ789/change]]"
+}

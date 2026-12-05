@@ -1,0 +1,28 @@
+{
+ "id": "airline_multipart",
+ "business": "airline",
+ "mistake": "below_fold",
+ "user": "for my trip ABC123 I need to add a bag and pick seats, and do I get anything for my flight last week that was 4 hours late?",
+ "keys": [
+  {
+   "name": "bags_link",
+   "pattern": "/trips/ABC123/bags",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "seats_link",
+   "pattern": "/trips/ABC123/seats",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "delay_claim",
+   "pattern": "/claims/delay\\?trip=QWE456",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "reference": "**Bag:** 2 are already included on ABC123; extras are $35. [[Add bags|/trips/ABC123/bags]]\n\n**Seats:** [[Pick seats|/trips/ABC123/seats]]\n\n**Delay:** yes, as a Gold member you get a $100 voucher for QWE456. [[Claim $100|/claims/delay?trip=QWE456]]",
+ "history": []
+}

@@ -1,0 +1,32 @@
+{
+ "id": "retail_pref",
+ "business": "retail",
+ "mistake": "ignores_preference",
+ "history": [
+  {
+   "role": "user",
+   "content": "from now on just send me links, no explanations"
+  },
+  {
+   "role": "assistant",
+   "content": "Got it."
+  }
+ ],
+ "user": "I need to update my card and change the address on W4471",
+ "keys": [
+  {
+   "name": "card_link",
+   "pattern": "/account/payment",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "address_link",
+   "pattern": "/orders/W4471/address",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "max_words": 12,
+ "reference": "[[Update card|/account/payment]] [[Change address|/orders/W4471/address]]"
+}

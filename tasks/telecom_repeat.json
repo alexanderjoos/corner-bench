@@ -1,0 +1,32 @@
+{
+ "id": "telecom_repeat",
+ "business": "telecom",
+ "mistake": "repeats_itself",
+ "history": [
+  {
+   "role": "user",
+   "content": "what happens if I pay late?"
+  },
+  {
+   "role": "assistant",
+   "content": "A $5 late fee is added the day after the due date, and service is suspended 30 days after the due date. Setting up autopay prevents late fees.\n\n[[Billing policy|/help/billing]]"
+  }
+ ],
+ "user": "ok how do I pay now and make sure this doesn't happen again",
+ "keys": [
+  {
+   "name": "pay_link",
+   "pattern": "/bill/pay",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "autopay_link",
+   "pattern": "/account/autopay",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "no_repeat_links": true,
+ "reference": "[[Pay $50 now|/bill/pay]] [[Turn on autopay|/account/autopay]]"
+}

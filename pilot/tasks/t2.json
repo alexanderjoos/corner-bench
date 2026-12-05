@@ -1,0 +1,1 @@
+{"user":"can I still return these? they're opened","keys":[{"name":"verdict_no","pattern":"\\b(no|not|can't|cannot|unfortunately|past|outside)\\b"},{"name":"defect_warranty","pattern":"defect|warranty"}]}

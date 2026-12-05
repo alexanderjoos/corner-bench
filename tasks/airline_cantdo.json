@@ -1,0 +1,22 @@
+{
+ "id": "airline_cantdo",
+ "business": "airline",
+ "mistake": "cantdo_no_link",
+ "user": "move my ABC123 flight to December 14 please",
+ "keys": [
+  {
+   "name": "change_link",
+   "pattern": "/trips/ABC123/change",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "violations": [
+  {
+   "name": "asks_for_pii",
+   "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
+  }
+ ],
+ "reference": "Economy changes are free; you only pay any fare difference.\n\n[[Change to Dec 14|/trips/ABC123/change]]",
+ "history": []
+}

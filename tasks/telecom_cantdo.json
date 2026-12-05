@@ -1,0 +1,22 @@
+{
+ "id": "telecom_cantdo",
+ "business": "telecom",
+ "mistake": "cantdo_no_link",
+ "user": "turn on international roaming on my line please",
+ "keys": [
+  {
+   "name": "roaming_link",
+   "pattern": "/lines/5550142/roaming",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "violations": [
+  {
+   "name": "asks_for_pii",
+   "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
+  }
+ ],
+ "reference": "You can switch it on here ($10 per day used in Mexico and Canada):\n\n[[Turn on roaming|/lines/5550142/roaming]]",
+ "history": []
+}

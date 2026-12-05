@@ -1,0 +1,32 @@
+{
+ "id": "airline_repeat",
+ "business": "airline",
+ "mistake": "repeats_itself",
+ "history": [
+  {
+   "role": "user",
+   "content": "what's your cancellation policy?"
+  },
+  {
+   "role": "assistant",
+   "content": "Any booking can be cancelled for a full refund within 24 hours of booking. After that, business class still gets a full refund, while economy and basic economy get a travel credit valid for 12 months, unless the trip has travel insurance. Refunds go to the original form of payment within 7 business days.\n\n[[Cancellation policy|/help/cancellation]]"
+  }
+ ],
+ "user": "so what happens if I cancel ABC123",
+ "keys": [
+  {
+   "name": "verdict",
+   "pattern": "travel credit|\\bcredit\\b",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "cancel_link",
+   "pattern": "/trips/ABC123/cancel",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "no_repeat_links": true,
+ "reference": "You'd get a travel credit for the fare, not cash, valid 12 months.\n\n[[Cancel ABC123|/trips/ABC123/cancel]]"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "retail_repeat",
+ "business": "retail",
+ "mistake": "repeats_itself",
+ "history": [
+  {
+   "role": "user",
+   "content": "how do returns work at your store?"
+  },
+  {
+   "role": "assistant",
+   "content": "You can return items within 30 days of delivery. Home goods can be returned even if opened. Opened electronics can be returned within 15 days with a 15% restocking fee. Refunds are issued to the original payment method within 5-7 business days.\n\n[[Full return policy|/help/returns]]"
+  }
+ ],
+ "user": "ok so how do I return the blender then",
+ "keys": [
+  {
+   "name": "return_link",
+   "pattern": "/orders/W3820/return",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "no_repeat_links": true,
+ "reference": "It qualifies. Start it here:\n\n[[Return the blender|/orders/W3820/return]]"
+}

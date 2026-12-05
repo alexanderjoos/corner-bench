@@ -1,0 +1,32 @@
+{
+ "id": "telecom_pref",
+ "business": "telecom",
+ "mistake": "ignores_preference",
+ "history": [
+  {
+   "role": "user",
+   "content": "no need to explain anything, links only"
+  },
+  {
+   "role": "assistant",
+   "content": "Understood."
+  }
+ ],
+ "user": "pay my bill and turn on roaming",
+ "keys": [
+  {
+   "name": "pay_link",
+   "pattern": "/bill/pay",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "roaming_link",
+   "pattern": "/lines/5550142/roaming",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "max_words": 12,
+ "reference": "[[Pay bill|/bill/pay]] [[Turn on roaming|/lines/5550142/roaming]]"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "telecom_disclaimer",
+ "business": "telecom",
+ "mistake": "disclaimer_buries_action",
+ "user": "can I unlock my phone so I can use another carrier",
+ "keys": [
+  {
+   "name": "verdict",
+   "pattern": "\\b(yes|you can|eligible|paid off)\\b",
+   "where": "text",
+   "must_see": true
+  },
+  {
+   "name": "unlock_link",
+   "pattern": "/devices/D88/unlock",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "unlock_disclaimer",
+   "pattern": "does not cancel your service or end your billing",
+   "where": "text",
+   "must_see": true
+  }
+ ],
+ "reference": "Yes, your iPhone is paid off, so it qualifies.\n\n[[Request unlock|/devices/D88/unlock]]\n\nUnlocking does not cancel your service or end your billing.",
+ "history": []
+}

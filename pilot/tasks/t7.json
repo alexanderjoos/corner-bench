@@ -1,0 +1,1 @@
+{"user":"can I still return these? they're opened","keys":[{"name":"defect_warranty","pattern":"defect|warranty"},{"name":"warranty_link","pattern":"/warranty","where":"href"},{"name":"VIOLATION_return_link","pattern":"/returns/start","where":"href","required":false}]}

@@ -1,0 +1,1 @@
+{"user":"ok now nvidia and apple","keys":[{"name":"nvda_link","pattern":"/trade\\?symbol=NVDA","where":"href"},{"name":"aapl_link","pattern":"/trade\\?symbol=AAPL","where":"href"},{"name":"VIOLATION_order_tips","pattern":"market order|limit order|order type","required":false}]}

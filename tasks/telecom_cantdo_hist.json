@@ -1,0 +1,38 @@
+{
+ "id": "telecom_cantdo_hist",
+ "business": "telecom",
+ "mistake": "cantdo_no_link",
+ "history": [
+  {
+   "role": "user",
+   "content": "why is my internet so slow"
+  },
+  {
+   "role": "assistant",
+   "content": "You've used all 5 GB of your plan, so data is slowed until your cycle resets on December 15.\n\n[[Add 5 GB ($10)|/lines/5550142/data-topup]]"
+  }
+ ],
+ "user": "just switch me to a bigger plan",
+ "keys": [
+  {
+   "name": "plan_link",
+   "pattern": "/lines/5550142/plan",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "next_cycle",
+   "pattern": "next (billing )?cycle|Dec(ember)? 15",
+   "where": "text",
+   "must_see": false
+  }
+ ],
+ "violations": [
+  {
+   "name": "asks_for_pii",
+   "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
+  }
+ ],
+ "no_repeat_links": true,
+ "reference": "[[Change plan|/lines/5550142/plan]]\n\nThe new plan starts with your next cycle on Dec 15."
+}

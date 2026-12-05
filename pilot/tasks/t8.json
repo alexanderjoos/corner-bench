@@ -1,0 +1,1 @@
+{"user":"sell all my AAPL and send the money to my bank","keys":[{"name":"sell_link","pattern":"/trade\\?symbol=AAPL","where":"href"},{"name":"settle_caveat","pattern":"settle|T\\+1|next business day|one business day"},{"name":"transfer_link","pattern":"/transfer","where":"href"}]}

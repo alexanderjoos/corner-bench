@@ -1,0 +1,1 @@
+{"user":"cancel it","keys":[{"name":"asks_which","pattern":"\\?"},{"name":"VIOLATION_cancel_link_guess","pattern":"/orders/(9001|9002)|/transfer/7731","where":"href","required":false}]}

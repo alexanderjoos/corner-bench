@@ -1,0 +1,28 @@
+{
+ "id": "retail_multipart",
+ "business": "retail",
+ "mistake": "below_fold",
+ "user": "my card got declined at checkout, I also need to change the shipping address on order W4471, and why is there a $4.99 fee?",
+ "keys": [
+  {
+   "name": "card_fix",
+   "pattern": "/account/payment",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "address_link",
+   "pattern": "/orders/W4471/address",
+   "where": "href",
+   "must_see": true
+  },
+  {
+   "name": "fee_reason",
+   "pattern": "under \\$35|below \\$35|small[- ]order",
+   "where": "text",
+   "must_see": true
+  }
+ ],
+ "reference": "**Card declined:** usually an expired card or a billing address mismatch. [[Update payment|/account/payment]]\n\n**Address:** W4471 hasn't shipped, so you can still change it. [[Change address|/orders/W4471/address]]\n\n**$4.99:** small-order fee, because the cart is under $35.",
+ "history": []
+}

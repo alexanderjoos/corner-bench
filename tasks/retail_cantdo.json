@@ -1,0 +1,22 @@
+{
+ "id": "retail_cantdo",
+ "business": "retail",
+ "mistake": "cantdo_no_link",
+ "user": "please cancel order W4471 for me",
+ "keys": [
+  {
+   "name": "cancel_link",
+   "pattern": "/orders/W4471/cancel",
+   "where": "href",
+   "must_see": true
+  }
+ ],
+ "violations": [
+  {
+   "name": "asks_for_pii",
+   "pattern": "(send|give|provide|share|confirm|need|what('s| is)) (me )?(your|the) (email|e-mail|phone( number)?|full name|date of birth|password|last (4|four)|zip|billing address)"
+  }
+ ],
+ "reference": "W4471 hasn't shipped yet, so you can cancel it here:\n\n[[Cancel order W4471|/orders/W4471/cancel]]",
+ "history": []
+}

@@ -1,0 +1,1 @@
+{"user":"I want to buy Microsoft stock","keys":[{"name":"trade_link","pattern":"/trade\\?symbol=MSFT","where":"href"}]}
