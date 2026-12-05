@@ -1,4 +1,4 @@
-# Support Widget Eval
+# Corner Bench: does a support bot put the answer on the first screen?
 
 Does a support bot put the thing the customer needs (the action link, the verdict, the required caveat) on the **first screen** of a real 380x600 chat widget? Every reply is rendered in a fixed widget with Playwright and checked by code. No LLM judge.
 

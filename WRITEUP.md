@@ -1,4 +1,4 @@
-# Above the Fold: does a support bot put the answer where the customer can see it?
+# Corner Bench: does a support bot put the answer where the customer can see it?
 
 ## Why this matters
 

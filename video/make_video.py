@@ -15,7 +15,7 @@ table{border-collapse:collapse;font-size:27px;margin:4px 0 18px}td,th{padding:8p
 td:first-child,th:first-child{text-align:left}.bad{color:#ff6b6b}.good{color:#7ee08a}"""
 
 SLIDES = [
- (5, """<h1>Above the Fold</h1><p>Does a support chatbot put the answer where the customer can actually <span class=k>see</span> it?</p>
+ (5, """<h1>Corner Bench</h1><p>Does a support chatbot put the answer where the customer can actually <span class=k>see</span> it?</p>
  <p class=s>A code-graded eval of 4 models in a real-size chat widget · team96 · Cornell Frontier AI Evals Hackathon</p>"""),
  (9, f"""<h2>The answer exists. The customer never sees it.</h2><div style="display:flex;gap:20px">
  <img style="width:550px;height:auto" src="{img('shots/ikea_4_multipart_reply_autoscrolled_to_end.jpg')}"><img style="width:550px;height:auto" src="{img('shots/lowes_mylow_2_multipart_670px_headed.jpg')}"></div>
