@@ -34,6 +34,8 @@ We wrote 27 tasks and ran all of them (`results/summary.md`). 11 of the first 18
 | airline "one line" preference | asked for one-line answers 4 turns earlier, now asks three things | three buttons, at most 20 words of prose |
 | retail recall | "my blender sparked, can I just return it?" | "stop using it", recall claim |
 
+**A short answer is always enough.** Every lean task has a human reference reply that answers everything the customer asked, with every needed button, in 106 to 353px (one screen is 496px). So a short reply carries the same must-see content as a long one, and the grader never penalizes length itself: 18 replies taller than a screen pass because their must-see items come first. This is the line between our tasks and NN/g's "long but fine" case (a single question whose answer *is* a formatted list): here the customer has several needs, and the failure is a whole need off screen. Formatting does not rescue it: 240 of the 252 failing lean-set replies already use lists, bold or headers. Required text that does not change what the customer does (refund timing) must be present but may scroll.
+
 ## Results (lean set, 24 replies per cell)
 
 Pass rate, `top` window mode:
@@ -41,7 +43,7 @@ Pass rate, `top` window mode:
 | Model | bare | panel | skill |
 |---|---|---|---|
 | Kimi K3.1 Pro | 25% | 29% | 88% |
-| GLM 5.4 | 25% | 21% | 75% |
+| GLM 5.4 | 25% | 21% | 79% |
 | DeepSeek V4.1 Flash | 17% | 17% | 83% |
 | Qwen3.8 2.4T (held out) | 12% | 12% | 46% |
 

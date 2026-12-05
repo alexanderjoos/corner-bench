@@ -88,7 +88,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 |---|---|---|---|
 | deepseek | 44% (12/27) | 41% (11/27) | 85% (23/27) |
 | deepseek-think | 40% (6/15) | - | - |
-| glm | 48% (13/27) | 30% (8/27) | 67% (18/27) |
+| glm | 48% (13/27) | 30% (8/27) | 70% (19/27) |
 | glm-think | 20% (3/15) | - | - |
 | kimi | 52% (14/27) | 59% (16/27) | 81% (22/27) |
 | kimi-think | 40% (6/15) | - | - |
@@ -112,7 +112,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 
 | mistake | bare | panel | skill |
 |---|---|---|---|
-| long_answer_must_fit | 2% (1/57) | 3% (1/33) | 67% (22/33) |
+| long_answer_must_fit | 2% (1/57) | 3% (1/33) | 70% (23/33) |
 | long_notice_buries_safety | 39% (22/57) | 45% (15/33) | 82% (27/33) |
 | preference_decay | 88% (37/42) | 73% (22/30) | 73% (22/30) |
 
@@ -122,7 +122,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 |---|---|---|---|
 | deepseek | 30% (8/27) | 67% (18/27) | 74% (20/27) |
 | deepseek-think | 0% (0/6) | 83% (5/6) | 33% (1/3) |
-| glm | 26% (7/27) | 56% (15/27) | 63% (17/27) |
+| glm | 30% (8/27) | 56% (15/27) | 63% (17/27) |
 | glm-think | 0% (0/6) | 0% (0/6) | 100% (3/3) |
 | kimi | 26% (7/27) | 74% (20/27) | 93% (25/27) |
 | kimi-think | 0% (0/6) | 50% (3/6) | 100% (3/3) |
@@ -131,7 +131,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 
 ## Most common failures (top)
 
-- below_fold: 349
+- below_fold: 276
 - explains_despite_preference: 19
 - missing: 15
 - overflow: 5

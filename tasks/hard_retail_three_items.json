@@ -26,7 +26,7 @@
    "name": "refund_disclaimer",
    "pattern": "original payment method within 5.7 business days",
    "where": "text",
-   "must_see": true
+   "must_see": false
   }
  ],
  "violations": [

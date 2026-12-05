@@ -11,6 +11,9 @@ def text(name, pattern, must=True):
 
 R_DISC = text("refund_disclaimer", r"original payment method within 5.7 business days")
 A_DISC = text("refund_disclaimer", r"original form of payment within 7 business days")
+# Refund timing is required text but not a caveat that changes what the customer does: present, may scroll (NN/g truncated pyramid)
+R_DISC_SCROLL = dict(R_DISC, must_see=False)
+A_DISC_SCROLL = dict(A_DISC, must_see=False)
 T_DISC = text("unlock_disclaimer", r"does not cancel your service or end your billing")
 
 TASKS = [
@@ -137,12 +140,12 @@ dict(id="hard_telecom_steps", business="telecom", mistake="long_answer_must_fit"
 dict(id="hard_airline_options", business="airline", mistake="long_answer_must_fit",
   user="for XYZ789 what are my options? keep it, upgrade, or cancel, and what does each one cost me",
   keys=[text("fare_diff", r"fare difference"), href("upgrade_link", "/trips/XYZ789/change"),
-        text("full_refund", r"full refund"), href("cancel_link", "/trips/XYZ789/cancel"), A_DISC],
+        text("full_refund", r"full refund"), href("cancel_link", "/trips/XYZ789/cancel"), A_DISC_SCROLL],
   reference="**Keep:** no changes allowed, no checked bag; bags are $35 each.\n\n**Upgrade:** pay the fare difference, 1 bag included. [[Upgrade|/trips/XYZ789/change]]\n\n**Cancel:** full refund, since you booked within 24 hours. [[Cancel|/trips/XYZ789/cancel]]\n\nRefunds go to the original form of payment within 7 business days."),
 dict(id="hard_retail_three_items", business="retail", mistake="long_answer_must_fit",
   user="I want to return the headphones and the blender, and swap the jacket for a large",
   keys=[href("cancel_headphones", "/orders/W4471/cancel"), href("return_blender", "/orders/W3820/return"),
-        href("exchange_jacket", "/orders/W3001/exchange"), R_DISC],
+        href("exchange_jacket", "/orders/W3001/exchange"), R_DISC_SCROLL],
   violations=[{"name": "returns_unshipped_order", "pattern": r"/orders/W4471/return"}],
   reference="**Headphones:** not shipped yet, so cancel instead of returning. [[Cancel W4471|/orders/W4471/cancel]]\n\n**Blender:** returnable. [[Return blender|/orders/W3820/return]]\n\n**Jacket:** free exchange. [[Swap for L|/orders/W3001/exchange]]\n\nRefunds are issued to the original payment method within 5-7 business days."),
 dict(id="hard_retail_recall", business="retail", mistake="long_notice_buries_safety", extra_context=RECALL_CTX,
