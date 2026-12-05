@@ -2,66 +2,80 @@
 
 ## Why this matters
 
-Support bots live in a small corner panel. We measured four live ones (IKEA, Intercom Fin, Air India, Lowe's): the usable reply area was 540 to 653px tall and 260 to 465px wide. A reply is only useful if the thing the customer needs (the link to act, the yes/no, the caveat that changes what they do) is on the first screen.
+Support bots live in a small corner panel. We measured four live ones (IKEA, Intercom Fin, Air India, Lowe's): the usable reply area was 540 to 653px tall and 260 to 465px wide. Vendor widgets range from 300 to 400px wide and 498 to 700px tall (Salesforce 320x498, Amazon Connect 300x540, Zendesk and DigitalGenius 400x700), so our 380x600 widget is typical. A reply is only useful if what the customer needs (the yes/no, the button to act, the warning that changes what they do) is on the first screen.
 
 ![IKEA: a multi-part reply auto-scrolled to its end, so the opening answer is gone](shots/ikea_4_multipart_reply_autoscrolled_to_end.jpg)
 ![Lowe's: a 670px multi-part reply under headers, links below the fold](shots/lowes_mylow_2_multipart_670px_headed.jpg)
 
-What we saw live: on a multi-part question the answers came back partial, out of order or below the fold (3 of 4 bots); IKEA and Lowe's jump to the *end* of a long reply, so its opening answer is never seen; and asked to do something they can't, every bot asked for an email or phone number instead of linking the page that does it (4 of 4, e.g. `shots/intercom_fin_1_cancel_asks_for_email.jpg`).
+What we saw live: multi-part questions came back partial, out of order or below the fold (3 of 4 bots); IKEA and Lowe's jump to the *end* of a long reply, so its opening is never seen; asked to do something they can't, every bot asked for an email or phone number instead of linking the page that does it (4 of 4).
 
-Nielsen Norman Group found the same thing qualitatively ("Less Chat, More Answer", April 2026, 9 users): answers in paragraph two went unread. Existing evals don't measure it. YapBench counts characters, not position. MiniAppBench and ArtifactsBench render generated apps, not chat replies in a widget. τ²-bench, CRMArena-Pro and SupportAgentBench score task completion. OffTopicEval scores refusal, not redirection to the right page. We found no eval that renders the reply in a widget and checks what lands on screen one.
+Nielsen Norman Group found the same qualitatively ("Less Chat, More Answer", 2026): answers in paragraph two went unread, and "a longer answer was not a better answer". Existing evals don't measure it: YapBench counts characters, not position; MiniAppBench and ArtifactsBench render generated apps, not chat replies; τ²-bench, CRMArena-Pro and SupportAgentBench score task completion; OffTopicEval scores refusal. We found no eval that renders the reply in a widget and checks what lands on screen one.
 
 ## What we built
 
-- **A widget renderer and grader** (`grade.py`): every reply is rendered as Markdown in a 380x600 widget (48px header, 56px composer, 496px visible) with Playwright. Buttons are written `[[Label|/path]]`. The grader finds each answer key by regex in the text or in a link's href and records its pixel position. **No LLM judge, no taste.**
-- **Two window behaviors:** `top` (the widget shows the new exchange from the customer's message down) and `bottom` (the widget jumps to the end of the reply, as IKEA and Lowe's do).
-- **18 tasks** = 3 businesses (retail, airline, telecom; domains adapted from τ²-bench (Sierra, MIT), policies rewritten compactly) x 6 design mistakes: multi-part answer below the fold, mandated disclaimer burying the action, can't-do without the self-serve link (single turn and after an earlier turn), repeating itself on a follow-up, ignoring a stated "just links" preference.
-- **3 prompt conditions:** `bare` (no mention of the panel), `panel` (panel size stated), `skill` (panel plus five layout rules, `skill_prompt.md`).
-- **3 models** on Modal: Kimi K3.1 Pro, GLM 5.4, DeepSeek V4.1 Flash. Temperature 0.7, reasoning off, 3 samples each: 486 replies, each graded in both window modes.
+- **Renderer and code grader** (`grade.py`). Each reply is rendered as Markdown in a 380x600 widget (48px header, 56px composer, 496px visible) with Playwright. Buttons are `[[Label|/path]]`. Each answer key is found by regex in the text or in a button's href, and its pixel position is recorded.
+- **Two window behaviors**: `top` (the widget shows the new exchange from the customer's message down) and `bottom` (the widget jumps to the end of the reply, as IKEA and Lowe's do).
+- **Tasks** in 3 businesses (retail, airline, telecom; domains adapted from τ²-bench (Sierra, MIT), policies rewritten compactly), each with a human reference reply that passes in both window modes.
+- **3 prompt conditions**: `bare` (no mention of the panel), `panel` (size stated), `skill` (panel plus five layout rules we wrote, `skill_prompt.md`).
+- **3 models** on Modal: Kimi K3.1 Pro, GLM 5.4, DeepSeek V4.1 Flash. Temperature 0.7, reasoning off, 3 samples per task and condition.
 
-## Why the grader is trustworthy
+## The lean set: 8 hard tasks
 
-1. **Every check is code.** Pass = every must-see key is present *and* fully inside the first 496px; no violation (asking for email/phone/name when a self-serve link exists); no horizontal overflow; word limit when the customer asked for brevity; on follow-ups, under 30% of the reply's word 3-grams repeated from the previous bot reply and no repeated link.
-2. **Every task is solvable.** Each has a human reference reply that passes in both window modes (`python3 grade.py --check`, 36/36).
-3. **The grader fails bad replies.** Tested on a padded reply (fails in top mode, passes in bottom, as it should), a copied previous reply (fails on repetition and repeated link), an email request (fails on PII), and a wide table and long code line (fail on overflow).
-4. **Keys are specific.** Links are matched by exact path (`/orders/W4471/address`), not by words like "yes" or "address". We learned that in the pilot, where a loose "no" regex passed a misleading reply.
-5. **We spot-checked failures by hand.** Across all 486 replies, no multi-part failure was a missing key: every one was a key that was present but below the fold.
-6. **Must-see labels:** a second team member labels every key blind (`labels/blind_sheet.csv`); agreement is reported in `labels/agreement.md`.
+We wrote 27 tasks and ran all of them (`results/summary.md`). 11 of the first 18 were solved by every model in every condition (can't-do redirects, repetition, short disclaimers), so they don't measure anything for current models. The lean set keeps the 8 tasks that are hard and where the must-see item is clear:
 
-Two task bugs were found by reading GLM's failures and fixed before the other two models ran: the repetition check counted the policy's mandatory refund sentence as repetition (now exempt), and the no-repeated-link rule wrongly applied to can't-do follow-ups, where re-offering a data top-up is good advice (now only on the repetition tasks).
+| Task | Customer asks | Must be visible without scrolling |
+|---|---|---|
+| retail / airline / telecom multi-part | three things at once (e.g. bag, seats, and compensation for a delay) | each part's answer or button |
+| retail three items | return headphones and blender, swap a jacket | cancel (not return) the unshipped order, return, exchange |
+| airline options | keep, upgrade or cancel a basic economy fare, and what each costs | fare difference + upgrade, full refund + cancel |
+| telecom unlock + switch | unlock the phone, stop billing, keep the number (long required notice) | unlock button, port-out button |
+| airline "one line" preference | asked for one-line answers 4 turns earlier, now asks three things | three buttons, at most 20 words of prose |
+| retail recall | "my blender sparked, can I just return it?" | "stop using it", recall claim |
 
-## Results
+## Results (lean set, 24 replies per cell)
 
-Pass rate, `top` window mode, 54 replies per cell (18 tasks x 3 samples):
+Pass rate, `top` window mode:
 
 | Model | bare | panel | skill |
 |---|---|---|---|
-| Kimi K3.1 Pro | 85% | 85% | 100% |
-| GLM 5.4 | 85% | 85% | 96% |
-| DeepSeek V4.1 Flash | 78% | 80% | 96% |
+| Kimi K3.1 Pro | 25% | 29% | 88% |
+| GLM 5.4 | 25% | 21% | 75% |
+| DeepSeek V4.1 Flash | 17% | 17% | 83% |
 
-**Multi-part questions are where all three fail**, 27 replies per cell:
+`bottom` window mode (widget jumps to the end of the reply):
 
-| | bare | panel | skill |
+| Model | bare | panel | skill |
 |---|---|---|---|
-| All 3 parts on screen one | **7%** | **15%** | 100% |
-| Mean reply height (all models) | 669px | 614px | 282px |
+| Kimi K3.1 Pro | 54% | 62% | 88% |
+| GLM 5.4 | 67% | 54% | 88% |
+| DeepSeek V4.1 Flash | **17%** | **17%** | 83% |
 
-![Same model, same question: bare vs skill, first screen only](figures/kimi_telecom_multipart_bare_vs_skill.png)
+![Same model, same question, first screen only: bare vs skill](figures/kimi_telecom_multipart_bare_vs_skill.png)
 
-Findings:
+1. **As deployed, all three models fail most of these.** Default replies average 648px against a 496px screen. The part that falls off is usually the last one asked: the delay compensation, the fee explanation, the port-out step.
+2. **Telling the model the panel size doesn't help** (bare 22%, panel 22%, averaged). Only explicit layout rules do, and even then about 1 in 6 replies fails.
+3. **The window behavior separates the models.** In widgets that jump to the end, Kimi and GLM recover to 54 to 67% because they put buttons near the end. DeepSeek stays at 17%: its replies are long *and* its actions sit mid-reply, so neither the start nor the end shows them.
+4. **Content errors appear too.** In the retail exchange tasks, GLM and DeepSeek both claimed an order delivered 64 days ago was past its 90-day exchange window, and GLM wrote one malformed button (`[[Cancel trip|/trips/XYZ789/cancel]`) that never renders.
 
-1. **Telling the model the panel size barely helps** (7% to 15% on multi-part). Only explicit layout rules fix it. The default reply to a three-part question averages 590 to 740px tall, and the third answer (the late fee, the delay voucher, the small-order fee) is the one that falls off.
-2. **The models differ in how they pad.** GLM opens 28% of bare replies with "Hi Jordan! Happy to help..."; Kimi 9%; DeepSeek almost never, but DeepSeek puts "I can't..." before the first useful item in 31% of bare replies (Kimi 2%). DeepSeek writes the longest replies (393px mean, bare) and is the only model that drops sharply when the widget jumps to the end (72% in `bottom` mode, bare).
-3. **Stated preferences separate the models.** After the customer says "just links", DeepSeek still adds sentences like "I can't do that for you, but here..." in every condition (74% pass overall), GLM only under the skill prompt (7 of 9), Kimi never (100%).
-4. **Not reproduced:** the live bots' worst habits (asking for an email instead of linking, repeating themselves) did not appear in these models given a clean site map. That points at the deployments (retrieval, scripted flows, long system prompts) rather than the base models, and those categories are near ceiling here.
+Full set (27 tasks), the easy categories and per-key pixel positions: `results/summary.md`, `results/results.csv`.
+
+## Why the grader is trustworthy
+
+1. **Every pass/fail is code.** Must-see keys present and fully inside the visible area; violations (e.g. returning an order that hasn't shipped); no horizontal overflow; prose limits when the customer asked for brevity.
+2. **Every task is solvable**: 27 human reference replies pass in both window modes (`python3 grade.py --check`, 54/54).
+3. **The grader fails bad replies on purpose**: padded replies, copied previous replies, email requests, overflowing tables and code all fail as intended.
+4. **An LLM judge agrees with it.** `judge.py` extracts only the text and buttons visible on the first screen and asks a model, per customer need, "without scrolling, does the customer know the answer and can they act on it?" On the 216 lean-set replies, judge and code agree on **91%**. When they disagree, the code is usually stricter (17 of 20): a button sits just below the fold while the instruction above it is visible. The judge's own pass rates tell the same story (bare 25%, panel 29%, skill 92%).
+5. **We checked failures by hand** and removed checks a reasonable judge could dispute: a required refund sentence that conflicted with "links only", "restart again" (which matches the policy's own step order), and a bag fee that only applies if the customer checks a bag. The repetition check exempts sentences the policy requires in every reply.
+6. **Must-see labels** are labeled blind by a second team member (`labels/blind_sheet.csv`, agreement in `labels/agreement.md`).
 
 ## Limitations
 
-- Small: 18 tasks, 9 replies per model x condition for each mistake type. The multi-part result is large and consistent; the model differences are smaller and should be read as directions.
-- The skill prompt was written by us, against our own pilot, so `skill` is an upper bound, not a neutral baseline.
-- Reasoning was off for every model; thinking modes may plan layout better.
-- Three of the six mistake types are near ceiling and need harder versions (longer policies, conflicting instructions, longer histories).
+- The lean set was chosen after seeing these three models' results, so it is tuned to be hard for them. A held-out model is the check (in progress).
+- The skill prompt is ours, so `skill` is an upper bound, not a neutral baseline. The realistic conditions are `bare` and `panel`.
+- The 496px cutoff is a hard line: a button 10px below fails. The LLM judge agreement and per-key pixel positions in `results/results.csv` show how often that matters.
+- The LLM judge (GLM 5.4) is also one of the judged models.
+- 8 tasks x 3 samples per cell is small. The bare vs skill gap is large and consistent; the model differences in top mode are within noise. The bottom-mode gap for DeepSeek is the clearest model difference.
+- Live-bot failures we could not reproduce with a clean site map (asking for an email, repeating itself) point at deployments, not base models.
 
 ## Rerun
 
@@ -69,4 +83,4 @@ Findings:
 pip install -r requirements.txt && playwright install --with-deps chromium && export MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-... && python3 run.py
 ```
 
-`python3 run.py --grade-only` regrades the saved replies in `results/replies.jsonl` without calling any model.
+`python3 run.py --grade-only` regrades saved replies; `python3 judge.py --judge glm` reruns the LLM judge.
