@@ -13,7 +13,7 @@ from grade import Grader, page_html, AREA, PAD
 from run import MODELS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-JUDGES = dict(MODELS, qwen=("Qwen/Qwen3.8-Max", "https://frontier-ai-evals-team96--ep-qwen3-8-max-server.us-west.modal.direct/v1"))
+JUDGES = MODELS
 
 VISIBLE_JS = """([top,bottom])=>{const out=[];const cur=document.getElementById('cur');
  const w=document.createTreeWalker(cur,NodeFilter.SHOW_TEXT);let n;

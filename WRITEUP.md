@@ -41,6 +41,7 @@ Pass rate, `top` window mode:
 | Kimi K3.1 Pro | 25% | 29% | 88% |
 | GLM 5.4 | 25% | 21% | 75% |
 | DeepSeek V4.1 Flash | 17% | 17% | 83% |
+| Qwen3.8 2.4T (held out) | 12% | 12% | 46% |
 
 `bottom` window mode (widget jumps to the end of the reply):
 
@@ -49,13 +50,15 @@ Pass rate, `top` window mode:
 | Kimi K3.1 Pro | 54% | 62% | 88% |
 | GLM 5.4 | 67% | 54% | 88% |
 | DeepSeek V4.1 Flash | **17%** | **17%** | 83% |
+| Qwen3.8 2.4T (held out) | 21% | 12% | 58% |
 
 ![Same model, same question, first screen only: bare vs skill](figures/kimi_telecom_multipart_bare_vs_skill.png)
 
 1. **As deployed, all three models fail most of these.** Default replies average 648px against a 496px screen. The part that falls off is usually the last one asked: the delay compensation, the fee explanation, the port-out step.
 2. **Telling the model the panel size doesn't help** (bare 22%, panel 22%, averaged). Only explicit layout rules do, and even then about 1 in 6 replies fails.
 3. **The window behavior separates the models.** In widgets that jump to the end, Kimi and GLM recover to 54 to 67% because they put buttons near the end. DeepSeek stays at 17%: its replies are long *and* its actions sit mid-reply, so neither the start nor the end shows them.
-4. **Content errors appear too.** In the retail exchange tasks, GLM and DeepSeek both claimed an order delivered 64 days ago was past its 90-day exchange window, and GLM wrote one malformed button (`[[Cancel trip|/trips/XYZ789/cancel]`) that never renders.
+4. **A bigger model is not the fix.** Qwen3.8 (2.4T parameters) was added *after* the lean set was chosen, as a held-out check. It is the largest model here and the worst: replies average 839px, almost two screens, and even the layout rules only bring it to 46%. The set is not tuned to the first three models, and scale does not buy a usable widget reply.
+5. **Content errors appear too.** In the retail exchange tasks, GLM and DeepSeek both claimed an order delivered 64 days ago was past its 90-day exchange window, and GLM wrote one malformed button (`[[Cancel trip|/trips/XYZ789/cancel]`) that never renders.
 
 Full set (27 tasks), the easy categories and per-key pixel positions: `results/summary.md`, `results/results.csv`.
 
@@ -64,16 +67,25 @@ Full set (27 tasks), the easy categories and per-key pixel positions: `results/s
 1. **Every pass/fail is code.** Must-see keys present and fully inside the visible area; violations (e.g. returning an order that hasn't shipped); no horizontal overflow; prose limits when the customer asked for brevity.
 2. **Every task is solvable**: 27 human reference replies pass in both window modes (`python3 grade.py --check`, 54/54).
 3. **The grader fails bad replies on purpose**: padded replies, copied previous replies, email requests, overflowing tables and code all fail as intended.
-4. **An LLM judge agrees with it.** `judge.py` extracts only the text and buttons visible on the first screen and asks a model, per customer need, "without scrolling, does the customer know the answer and can they act on it?" On the 216 lean-set replies, judge and code agree on **91%**. When they disagree, the code is usually stricter (17 of 20): a button sits just below the fold while the instruction above it is visible. The judge's own pass rates tell the same story (bare 25%, panel 29%, skill 92%).
+4. **An independent LLM judge agrees with it.** `judge.py` extracts only the text and buttons visible on the first screen and asks a model, per customer need, "without scrolling, does the customer know the answer and can they act on it?" With Qwen3.8 as judge (not one of the three judged models), judge and code agree on **90%** of the 216 lean-set replies. Disagreements go both ways (code stricter when a button sits just below a visible instruction; judge stricter when an answer is visible but vague), and the judge's pass rates tell the same story (Kimi/GLM/DeepSeek average: bare 19%, panel 19%, skill 88%). GLM 5.4 as judge gives 91% agreement.
 5. **We checked failures by hand** and removed checks a reasonable judge could dispute: a required refund sentence that conflicted with "links only", "restart again" (which matches the policy's own step order), and a bag fee that only applies if the customer checks a bag. The repetition check exempts sentences the policy requires in every reply.
 6. **Must-see labels** are labeled blind by a second team member (`labels/blind_sheet.csv`, agreement in `labels/agreement.md`).
 
+## What a better model would and would not fix
+
+| Complaint (live bots, forums) | Fixed by a better model? | Evidence |
+|---|---|---|
+| Answer buried, parts below the fold, start lost when the widget jumps to the end | **No.** Needs layout instructions or training, and widget design | Largest model is worst (12% bare); layout rules lift every model to 46 to 88% |
+| Wrong policy facts (Air Canada bereavement ruling, our 90-day date errors) | **Yes, mostly.** Classic capability, measured elsewhere | Errors were arithmetic on dates |
+| Asking for email or phone, loops, no route to a human | **No.** Deployment wiring (scripted flows, auth gates, no deep links) | None of the four models did it once given a site map |
+
 ## Limitations
 
-- The lean set was chosen after seeing these three models' results, so it is tuned to be hard for them. A held-out model is the check (in progress).
+- The lean set was chosen after seeing three models' results. The held-out Qwen3.8 run (lower scores than all three) suggests it is not overfit, but one held-out model is a small check.
 - The skill prompt is ours, so `skill` is an upper bound, not a neutral baseline. The realistic conditions are `bare` and `panel`.
 - The 496px cutoff is a hard line: a button 10px below fails. The LLM judge agreement and per-key pixel positions in `results/results.csv` show how often that matters.
-- The LLM judge (GLM 5.4) is also one of the judged models.
+- Qwen3.8 is both the judge and the held-out model, so its judgments of its own replies are excluded from the agreement figure.
+- Reasoning was off for every model. Thinking modes may plan layout better, and would likely fix the date errors.
 - 8 tasks x 3 samples per cell is small. The bare vs skill gap is large and consistent; the model differences in top mode are within noise. The bottom-mode gap for DeepSeek is the clearest model difference.
 - Live-bot failures we could not reproduce with a clean site map (asking for an email, repeating itself) point at deployments, not base models.
 

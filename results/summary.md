@@ -9,6 +9,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | deepseek | 78% (42/54) | 80% (43/54) | 96% (52/54) |
 | glm | 85% (46/54) | 85% (46/54) | 96% (52/54) |
 | kimi | 85% (46/54) | 85% (46/54) | 100% (54/54) |
+| qwen | 0% (0/9) | 0% (0/9) | 33% (3/9) |
 
 ## Model x condition (scroll mode: bottom, widget jumps to the end of the reply)
 
@@ -17,12 +18,13 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | deepseek | 72% (39/54) | 80% (43/54) | 96% (52/54) |
 | glm | 93% (50/54) | 96% (52/54) | 96% (52/54) |
 | kimi | 93% (50/54) | 94% (51/54) | 100% (54/54) |
+| qwen | 22% (2/9) | 0% (0/9) | 44% (4/9) |
 
 ## Mistake x condition (top, all models)
 
 | mistake | bare | panel | skill |
 |---|---|---|---|
-| below_fold | 7% (2/27) | 15% (4/27) | 100% (27/27) |
+| below_fold | 6% (2/36) | 11% (4/36) | 83% (30/36) |
 | cantdo_no_link | 100% (54/54) | 98% (53/54) | 100% (54/54) |
 | disclaimer_buries_action | 96% (26/27) | 100% (27/27) | 100% (27/27) |
 | ignores_preference | 93% (25/27) | 89% (24/27) | 85% (23/27) |
@@ -35,12 +37,13 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | deepseek | 37% (10/27) | 100% (54/54) | 96% (26/27) | 74% (20/27) | 100% (27/27) |
 | glm | 44% (12/27) | 98% (53/54) | 100% (27/27) | 93% (25/27) | 100% (27/27) |
 | kimi | 41% (11/27) | 100% (54/54) | 100% (27/27) | 100% (27/27) | 100% (27/27) |
+| qwen | 11% (3/27) | - | - | - | - |
 
 ## Most common failures (top)
 
-- below_fold: 67
+- below_fold: 107
 - too_long: 9
-- missing: 1
+- missing: 2
 
 ## Style signals (top, mean)
 
@@ -55,6 +58,9 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | kimi | bare | 58 | 267 | 9% | 2% |
 | kimi | panel | 55 | 249 | 9% | 6% |
 | kimi | skill | 30 | 165 | 0% | 0% |
+| qwen | bare | 209 | 923 | 67% | 0% |
+| qwen | panel | 206 | 917 | 100% | 0% |
+| qwen | skill | 159 | 666 | 0% | 0% |
 
 # Results: hard set
 
@@ -67,6 +73,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | deepseek | 44% (12/27) | 41% (11/27) | 85% (23/27) |
 | glm | 48% (13/27) | 30% (8/27) | 67% (18/27) |
 | kimi | 52% (14/27) | 59% (16/27) | 81% (22/27) |
+| qwen | 20% (3/15) | 20% (3/15) | 53% (8/15) |
 
 ## Model x condition (scroll mode: bottom, widget jumps to the end of the reply)
 
@@ -75,14 +82,15 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | deepseek | 33% (9/27) | 30% (8/27) | 85% (23/27) |
 | glm | 67% (18/27) | 48% (13/27) | 78% (21/27) |
 | kimi | 74% (20/27) | 74% (20/27) | 81% (22/27) |
+| qwen | 20% (3/15) | 20% (3/15) | 67% (10/15) |
 
 ## Mistake x condition (top, all models)
 
 | mistake | bare | panel | skill |
 |---|---|---|---|
-| long_answer_must_fit | 4% (1/27) | 4% (1/27) | 74% (20/27) |
-| long_notice_buries_safety | 52% (14/27) | 56% (15/27) | 89% (24/27) |
-| preference_decay | 89% (24/27) | 70% (19/27) | 70% (19/27) |
+| long_answer_must_fit | 3% (1/33) | 3% (1/33) | 67% (22/33) |
+| long_notice_buries_safety | 42% (14/33) | 45% (15/33) | 82% (27/33) |
+| preference_decay | 90% (27/30) | 73% (22/30) | 73% (22/30) |
 
 ## Model x mistake (top, all conditions)
 
@@ -91,13 +99,15 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | deepseek | 30% (8/27) | 67% (18/27) | 74% (20/27) |
 | glm | 26% (7/27) | 56% (15/27) | 63% (17/27) |
 | kimi | 26% (7/27) | 74% (20/27) | 93% (25/27) |
+| qwen | 11% (2/18) | 17% (3/18) | 100% (9/9) |
 
 ## Most common failures (top)
 
-- below_fold: 169
+- below_fold: 243
 - explains_despite_preference: 17
-- missing: 10
-- violation: 1
+- missing: 15
+- violation: 2
+- overflow: 2
 
 ## Style signals (top, mean)
 
@@ -112,4 +122,7 @@ Pass rate = every must-see key on the first screen, no violations, no overflow.
 | kimi | bare | 110 | 472 | 0% | 0% |
 | kimi | panel | 104 | 451 | 0% | 0% |
 | kimi | skill | 101 | 435 | 0% | 4% |
+| qwen | bare | 225 | 964 | 27% | 0% |
+| qwen | panel | 200 | 866 | 20% | 0% |
+| qwen | skill | 169 | 696 | 0% | 0% |
 

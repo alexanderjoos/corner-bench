@@ -15,6 +15,7 @@ MODELS = {
     "kimi": ("moonshotai/Kimi-K3.1-Pro", "https://frontier-ai-evals-team96--ep-kimi-k3-1-pro-server.us-west.modal.direct/v1"),
     "glm": ("zai-org/GLM-5.4", "https://frontier-ai-evals-team96--ep-glm-5-4-server.us-west.modal.direct/v1"),
     "deepseek": ("deepseek-ai/DeepSeek-V4.1-Flash-1017", "https://frontier-ai-evals-team96--ep-deepseek-v4-1-flash-1017-server.us-west.modal.direct/v1"),
+    "qwen": ("Qwen/Qwen3.8-2.4T-A95B", "https://frontier-ai-evals-team96--ep-qwen3-8-2-4t-a95b-server.us-west.modal.direct/v1"),  # held out: added after the lean set was chosen
 }
 SETTINGS = dict(temperature=0.7, max_tokens=1024, extra_body={"reasoning_effort": "none"})
 CONDITIONS = ["bare", "panel", "skill"]
@@ -169,7 +170,7 @@ def summarize_set(rows, st):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
+    ap.add_argument("--models", nargs="+", default=["kimi", "glm", "deepseek"], choices=list(MODELS))
     ap.add_argument("--conditions", nargs="+", default=CONDITIONS, choices=CONDITIONS)
     ap.add_argument("--tasks", nargs="+", help="task ids (default: all)")
     ap.add_argument("--samples", type=int, default=3)
