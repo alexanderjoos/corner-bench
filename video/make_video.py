@@ -1,4 +1,4 @@
-"""Render the 1280x720 slides and stitch them into video/above_the_fold.mp4.  python3 video/make_video.py"""
+"""Render the 1280x720 slides and stitch them into video/corner_bench_slides.mp4.  python3 video/make_video.py"""
 import os, subprocess
 from playwright.sync_api import sync_playwright
 
@@ -64,5 +64,5 @@ with sync_playwright() as p:
     b.close()
 open(os.path.join(OUT, "slides.txt"), "w").write("\n".join(lines) + "\n")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(OUT, "slides.txt"),
-                "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-movflags", "+faststart", os.path.join(OUT, "above_the_fold.mp4")], check=True)
+                "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-movflags", "+faststart", os.path.join(OUT, "corner_bench_slides.mp4")], check=True)
 print("total seconds:", sum(s for s, _ in SLIDES))

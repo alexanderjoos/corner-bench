@@ -1,5 +1,5 @@
 """Add a voiceover to the slides (run make_video.py first). Needs kokoro-onnx and the model files in $KOKORO_DIR.
-  KOKORO_DIR=... python3 video/narrate.py   ->  video/above_the_fold.mp4"""
+  KOKORO_DIR=... python3 video/narrate.py   ->  video/corner_bench_tts.mp4"""
 import os, subprocess
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
@@ -32,5 +32,5 @@ lst.append(f"file '{os.path.join(OUT, f'slide{len(durs) - 1:02d}.png')}'")
 open(os.path.join(OUT, "slides_vo.txt"), "w").write("\n".join(lst) + "\n")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(OUT, "slides_vo.txt"),
                 "-i", os.path.join(OUT, "voice.wav"), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-c:a", "aac", "-b:a", "128k",
-                "-shortest", os.path.join(OUT, "above_the_fold.mp4")], check=True)
+                "-shortest", os.path.join(OUT, "corner_bench_tts.mp4")], check=True)
 print("total seconds:", round(sum(durs), 1))
