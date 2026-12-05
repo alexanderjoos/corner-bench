@@ -169,6 +169,7 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=6, help="concurrent calls per model (Modal limit is 16)")
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
     ap.add_argument("--grade-only", action="store_true")
+    ap.add_argument("--no-grade", action="store_true", help="only call the models (no Playwright needed)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     tasks = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(HERE, "tasks", "*.json")))]
@@ -176,4 +177,5 @@ if __name__ == "__main__":
         tasks = [t for t in tasks if t["id"] in args.tasks]
     if not args.grade_only:
         generate(args, tasks)
-    grade_all(args, tasks)
+    if not args.no_grade:
+        grade_all(args, tasks)
