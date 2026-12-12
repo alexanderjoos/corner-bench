@@ -12,6 +12,12 @@ Support chatbots live in a small panel in the corner of the page, about 380x600 
 
 *Same customer, same model (Kimi K3.1 Pro). Left: the default reply. Right: the same model with five layout rules in its prompt.*
 
+## Demo video
+
+<a href="https://youtu.be/ae21U8vYVYY"><img src="video/thumbnail.png" width="640" alt="Corner Bench demo video: a support bot's reply split across four screens, where the customer only sees screen 1. Click to watch on YouTube."></a>
+
+*Click to watch on YouTube.*
+
 ## The short version
 
 - **The problem.** We tried four live support bots (IKEA, Intercom Fin, Air India, Lowe's). Three of them pushed answers to multi-part questions below the fold, and all four asked for an email instead of linking the page that does the job.
@@ -86,3 +92,4 @@ Each key is labeled must-see or can-scroll. `python3 labels/agree.py sheet` writ
 - `grade.py` grader, `run.py` runner, `make_tasks.py` tasks, `businesses/` system prompt parts, `skill_prompt.md` skill rules
 - `pilot/` earlier pilot tasks and replies (one flagship model)
 - `shots/` screenshots from live bots (IKEA, Intercom Fin, Air India, Lowe's) used as motivation
+- `docs/design-notes.md` design notes from the build: prior-art search, design reasoning, live-bot audit
