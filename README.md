@@ -1,6 +1,10 @@
 # Corner Bench: does a support bot put the answer on the first screen?
 
+**Consumer AI Safety track winner** (shared with Fossil Prices), Frontier AI Evals Hackathon at Cornell, Dec 5, 2026. Team 93: Alex Joos, Morgan Stuart, Logan Prosser.
+
 **Demo video:** https://youtu.be/ae21U8vYVYY
+
+**Headline result:** on the 8 hardest tasks, three open-weight models put everything the customer needs on the first screen only 17 to 25% of the time. Five layout rules in the prompt (`skill_prompt.md`) raise that to 79 to 88% (Kimi K3.1 Pro, GLM 5.4, DeepSeek V4.1 Flash; details in `WRITEUP.md`).
 
 Does a support bot put the thing the customer needs (the action link, the verdict, the required caveat) on the **first screen** of a real 380x600 chat widget? Every reply is rendered in a fixed widget with Playwright and checked by code. No LLM judge.
 
