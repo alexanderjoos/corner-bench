@@ -1,14 +1,40 @@
-# Corner Bench: does a support bot put the answer on the first screen?
+# Corner Bench
 
-**Consumer AI Safety track winner** (shared with Fossil Prices), Frontier AI Evals Hackathon at Cornell, Dec 5, 2026. Team 93: Alex Joos, Morgan Stuart, Logan Prosser.
+**Does a support bot put the answer on the first screen?**
 
-**Demo video:** https://youtu.be/ae21U8vYVYY
+Support chatbots live in a small panel in the corner of the page, about 380x600 pixels. Corner Bench checks whether a bot's reply puts what the customer actually needs (the yes/no, the button to act, the warning that matters) where they can see it without scrolling.
 
-**Headline result:** on the 8 hardest tasks, three open-weight models put everything the customer needs on the first screen only 17 to 25% of the time. Five layout rules in the prompt (`skill_prompt.md`) raise that to 79 to 88% (Kimi K3.1 Pro, GLM 5.4, DeepSeek V4.1 Flash; details in `WRITEUP.md`).
+🏆 **Consumer AI Safety track winner** (shared with Fossil Prices) at the Frontier AI Evals Hackathon at Cornell, Dec 5, 2026. Team 93: Alex Joos, Morgan Stuart, Logan Prosser.
 
-Does a support bot put the thing the customer needs (the action link, the verdict, the required caveat) on the **first screen** of a real 380x600 chat widget? Every reply is rendered in a fixed widget with Playwright and checked by code. No LLM judge.
+▶️ **[Demo video](https://youtu.be/ae21U8vYVYY)** · 📄 **[Write-up](WRITEUP.md)** · 📊 **[Full results](results/summary.md)**
 
-## Rerun everything (one command)
+![Same question, same model. Left: the default reply pushes two of the three answers below the fold. Right: with Corner Bench's layout rules, all three answers and buttons fit on one screen.](figures/kimi_telecom_multipart_bare_vs_skill.png)
+
+*Same customer, same model (Kimi K3.1 Pro). Left: the default reply. Right: the same model with five layout rules in its prompt.*
+
+## The short version
+
+- **The problem.** We tried four live support bots (IKEA, Intercom Fin, Air India, Lowe's). Three of them pushed answers to multi-part questions below the fold, and all four asked for an email instead of linking the page that does the job.
+- **How we measure it.** Every reply is rendered in a real 380x600 chat widget with Playwright, and code checks the pixel position of each must-see item. No LLM judge decides the score.
+- **What we found.** On the 8 hardest tasks, three open-weight models put everything the customer needs on the first screen only 17 to 25% of the time. Telling them the panel size barely helps. Five layout rules in the prompt ([`skill_prompt.md`](skill_prompt.md)) raise it to 79 to 88%.
+
+| Model (8 hardest tasks, 24 replies each) | Default prompt | + panel size | + layout rules |
+|---|---|---|---|
+| Kimi K3.1 Pro | 25% | 29% | 88% |
+| GLM 5.4 | 25% | 21% | 79% |
+| DeepSeek V4.1 Flash | 17% | 17% | 83% |
+| Qwen3.8 2.4T (held out) | 12% | 12% | 46% |
+
+## Try it in two minutes (no API key)
+
+```bash
+pip install -r requirements.txt
+playwright install --with-deps chromium
+python3 grade.py --check        # every task's human reference reply passes in both scroll modes
+python3 run.py --grade-only     # regrade the saved model replies and rebuild results/
+```
+
+## Rerun everything with models (one command)
 
 ```bash
 pip install -r requirements.txt && playwright install --with-deps chromium && export MODAL_PROXY_TOKEN_ID=wk-... MODAL_PROXY_TOKEN_SECRET=ws-... && python3 run.py
